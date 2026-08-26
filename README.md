@@ -1,6 +1,6 @@
 # sportsdata-site
 
-Static marketing site for **sportsdata-ai.com** (playback mode — no backend), served from
+Static marketing site for **sportsdata-ai.com**, served from
 GitHub Pages. Source of truth for the product pages lives in the private product repo;
 publish updates with its `scripts/deploy-site.sh`.
 
@@ -10,7 +10,7 @@ publish updates with its `scripts/deploy-site.sh`.
 | --- | --- |
 | `index.html` | Home page. Tool catalogue browser, recorded demo, FAQ, download. |
 | `engines.html` | **Generated** — do not edit by hand. Run `python3 scripts/build_engines_page.py`. |
-| `board/`, `sports/` | The two live board terminals (replay mode from `*/data/`). |
+| `board/`, `sports/` | The two board terminals — LIVE against the homelab backends (`live.` / `sportslive.` subdomains via Cloudflare Tunnel); `*/data/replay.json` is the automatic fallback when a backend is unreachable. |
 | `search.html` | Site search — indexes the page list plus `catalogue.json`. |
 | `sitemap.html` | Human-readable sitemap. |
 | `thanks.html` | Post-download landing page with install steps. Linked from the download CTA. |
