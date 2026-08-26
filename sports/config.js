@@ -1,5 +1,5 @@
-// STATIC sports board — animates a captured sequence of real market data.
-// Make it LIVE by deploying the warehouse-backed board (see deploy/serve_live.sh
-// for the free path, or deploy/render.yaml) and opening the page with
-//   …/sports/?api=https://your-host
-window.SB_CONFIG = { forceReplay: true, replayUrl: "data/replay.json", apiBase: null };
+// LIVE sports board: the page polls the self-contained backend on the homelab
+// (Cloudflare Tunnel; homelab/scripts/100-sportsboard.sh). If the backend is
+// unreachable the page degrades to the captured replay below automatically —
+// keep replay.json as that fallback.
+window.SB_CONFIG = { forceReplay: false, replayUrl: "data/replay.json", apiBase: "https://sportslive.sportsdata-ai.com" };
