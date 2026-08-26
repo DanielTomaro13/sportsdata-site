@@ -8,7 +8,7 @@
   const SHARP = new Set(["Kalshi", "Polymarket", "Betfair", "Pinnacle"]);
 
   const state = { games: [], selected: null, detail: null, sportFilter: "ALL", search: "", expanded: {}, mode: "live" };
-  const sgm = { legs: [], result: null };
+  const sgm = { legs: [], result: null, book: "fair", books: null };
 
   // live warehouse API, or a captured static REPLAY the page animates (the
   // GitHub Pages demo). Replay = an array of frames [{games, details}, …] the
@@ -99,6 +99,7 @@
     renderGames();
     $("detail").innerHTML = '<div class="empty"><div class="big">◪</div>loading…</div>';
     await refreshDetail(true);
+    loadSgmBooks(id);  // deliberately not awaited — chips fill in when known
   }
   async function refreshDetail(fresh) {
     if (!state.selected) return;
@@ -222,10 +223,20 @@
     let res = `<span class="flatc">click + SGM on any market, then generate</span>`;
     if (r) {
       if (r.warning) res = `<span class="down">${esc(r.warning)}</span>`;
+      else if (r.unavailable) res = `<span class="down">${esc(r.unavailable)}</span>${(r.unmatched || []).map((u) => `<div class="sgmnote">${esc(u)}</div>`).join("")}`;
+      else if (r.book_odds) res = `<b class="up">$${r.book_odds.toFixed(2)}</b> ${esc(r.priced_by)} <span class="flatc">(${esc(r.fractional || "")})</span> · <span class="flatc">bookable quote</span>`;
       else res = `<b class="up">$${(r.fair_odds || 0).toFixed(2)}</b> ${r.priced_by === "engine" ? "engine" : "independent"} · <span class="flatc">${((r.fair_probability || 0) * 100).toFixed(2)}%</span>${r.correlation_lift && r.correlation_lift !== 1 ? ` · corr ×${r.correlation_lift.toFixed(2)}` : ""}`;
     }
+    // pricer selector: fair (our model-free floor) + whichever books can quote
+    const bk = sgm.book || "fair";
+    const bchip = (id, label, avail, why) =>
+      `<button class="sgmbook ${bk === id ? "on" : ""} ${avail ? "" : "off"}" data-bk="${id}"
+        ${avail ? "" : `disabled title="${esc(why || "unavailable")}"`}>${label}</button>`;
+    let chipsBk = bchip("fair", "FAIR", true);
+    for (const [id, st] of Object.entries(sgm.books || {}))
+      chipsBk += bchip(id, id.toUpperCase(), !!st.available, st.reason);
     return `<div class="sgm">
-      <div class="sgmhead">SAME-GAME MULTI <span class="sub">engine correlated price, else independent</span><span class="sgmprev">${preview}</span></div>
+      <div class="sgmhead">SAME-GAME MULTI <span class="sub">book quotes are real, bookable prices</span><span class="sgmbooks">${chipsBk}</span><span class="sgmprev">${preview}</span></div>
       <div class="sgmchips">${chips || '<span class="flatc">no legs — click <b>+ SGM</b> on the markets above</span>'}</div>
       <div class="sgmrow">
         <button class="sgmgen" id="sgmgen">⚡ Generate price</button>
@@ -247,7 +258,11 @@
       const o = v.fair_odds || (m.fair[sel] ? 1 / m.fair[sel] : null);
       const lab = m.family === "h2h" ? teamOf(d, sel)
         : `${m.label.replace("Head to Head", "H2H").replace("Total O/U", "O/U")} ${sel}`;
-      sgm.legs.push({ key, label: lab, odds: o, prob: m.fair[sel] });
+      // market/selection/line ride along so the ENGINE can price the legs
+      // jointly; without them it can't identify the leg and we'd silently
+      // fall back to the independent product.
+      sgm.legs.push({ key, label: lab, odds: o, prob: m.fair[sel],
+                      market: m.family, selection: sel, line: m.line ?? null });
     }
     sgm.result = null; renderDetail();
   }
@@ -258,6 +273,7 @@
     root.querySelectorAll(".mexp").forEach((e) => e.onclick = () => { state.expanded[e.dataset.exp] = !state.expanded[e.dataset.exp]; renderDetail(); });
     root.querySelectorAll(".sgmchip").forEach((c) => c.onclick = () => { sgm.legs.splice(+c.dataset.rm, 1); sgm.result = null; renderDetail(); });
     const gen = $("sgmgen"); if (gen) gen.onclick = generate;
+    root.querySelectorAll(".sgmbook").forEach((b) => b.onclick = () => { sgm.book = b.dataset.bk; sgm.result = null; renderDetail(); });
     const clr = $("sgmclear"); if (clr) clr.onclick = () => { sgm.legs = []; sgm.result = null; renderDetail(); };
     const ms = $("mktsearch"); if (ms) ms.oninput = (e) => { state._mq = e.target.value; const p = ms.selectionStart; renderDetail(); const n = $("mktsearch"); if (n) { n.focus(); n.setSelectionRange(p, p); } };
   }
@@ -271,16 +287,70 @@
                + "same-game multi is usually SHORTER than this"] };
   }
 
+  // Market quotes in the shape the engine's correlation model expects, limited to
+  // the families the chosen legs actually use (and the matching line):
+  //   h2h → [home, away] · total → [line, over, under] · line → [line, home, away]
+  //
+  // These must be RAW book prices (overround > 1), not our de-vigged fair odds:
+  // a fair pair sums to exactly 1.0, which the engine rightly rejects as a stale
+  // or arbed quote. So take one coherent book's two-way price, sharps first.
+  const SHARP_BOOKS = ["Pinnacle", "Betfair", "Kalshi", "Polymarket"];
+
+  function twoWay(m, a, b) {
+    const q = m.quotes || {};
+    const books = Object.keys(q).sort((x, y) => {
+      const ix = SHARP_BOOKS.indexOf(x), iy = SHARP_BOOKS.indexOf(y);
+      return (ix < 0 ? 99 : ix) - (iy < 0 ? 99 : iy);
+    });
+    for (const bk of books) {
+      const x = q[bk][a], y = q[bk][b];
+      if (x > 1 && y > 1 && (1 / x + 1 / y) > 1) return [x, y];  // has vig → usable
+    }
+    return null;
+  }
+
+  function engineQuotes(d, legs) {
+    const q = {};
+    const want = new Map();
+    for (const l of legs) if (l.market) want.set(l.market, l.line ?? null);
+    for (const m of (d.markets || [])) {
+      if (!want.has(m.family)) continue;
+      const wl = want.get(m.family);
+      if (wl != null && m.line != null && +m.line !== +wl) continue;  // wrong line
+      const [a, b] = m.family === "total" ? ["over", "under"] : ["home", "away"];
+      const pair = twoWay(m, a, b);
+      if (!pair) continue;
+      if (m.family === "h2h") q.h2h = pair;
+      else if (m.line != null) q[m.family] = [+m.line, pair[0], pair[1]];
+    }
+    return q;
+  }
+
   async function generate() {
     const d = state.detail;
     if (sgm.legs.length < 2) { sgm.result = { warning: "add at least 2 legs" }; return renderDetail(); }
     if (isReplay()) { sgm.result = independentSgm(sgm.legs); return renderDetail(); }
+    const body = { sport: d.sport, fixture_id: d.fixture_id,
+                   quotes: engineQuotes(d, sgm.legs), legs: sgm.legs };
+    if (sgm.book && sgm.book !== "fair") body.bookmaker = sgm.book;
     try {
       sgm.result = await (await fetch(apiBase.replace(/^ws/, "http") + "/api/sgm", {
         method: "POST", headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ sport: d.sport, fixture_id: d.fixture_id, legs: sgm.legs }),
+        body: JSON.stringify(body),
       })).json();
     } catch { sgm.result = independentSgm(sgm.legs); }
+    renderDetail();
+  }
+
+  // Which books can quote this fixture — refreshed when a detail panel opens.
+  async function loadSgmBooks(fixtureId) {
+    sgm.books = null;
+    if (isReplay()) return;
+    try {
+      const r = await (await fetch(apiBase.replace(/^ws/, "http")
+        + "/api/sgm/books?fixture_id=" + encodeURIComponent(fixtureId))).json();
+      sgm.books = r.books || null;
+    } catch { sgm.books = null; }
     renderDetail();
   }
 
