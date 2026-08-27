@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Sports Data MCP Server — Live Odds &amp; Stats | sportsdata</title>
-<meta name="description" content="Free, open-source MCP server giving Claude, Cursor or any AI client live sports data and cross-book odds from 60+ providers. No account, no API key.">
+<meta name="description" content="Free, open-source MCP server giving Claude, Cursor or any AI client live sports data and cross-book odds from 64 providers. No account, no API key.">
 <link rel="canonical" href="https://sportsdata-ai.com/">
 <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
 <meta name="theme-color" content="#05080f">
@@ -21,14 +21,14 @@
 <meta property="og:locale" content="en_AU">
 <meta property="og:url" content="https://sportsdata-ai.com/">
 <meta property="og:title" content="Sports Data MCP Server — Live Odds &amp; Stats in Your Own AI Tool">
-<meta property="og:description" content="Free, open-source MCP server giving Claude, Cursor or any AI client live sports data and cross-book odds — 60+ providers, 750+ tools. No account, no key, no catch.">
+<meta property="og:description" content="Free, open-source MCP server giving Claude, Cursor or any AI client live sports data and cross-book odds — 64 providers, 833 tools. No account, no key, no catch.">
 <meta property="og:image" content="https://sportsdata-ai.com/assets/og-cover.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="sportsdata — live odds and stats in your own AI tool. Free and open source MCP server.">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Sports Data MCP Server — Live Odds &amp; Stats in Your Own AI Tool">
-<meta name="twitter:description" content="Free, open-source MCP server giving any AI client live sports data and cross-book odds — 60+ providers, 750+ tools.">
+<meta name="twitter:description" content="Free, open-source MCP server giving any AI client live sports data and cross-book odds — 64 providers, 833 tools.">
 <meta name="twitter:image" content="https://sportsdata-ai.com/assets/og-cover.jpg">
 
 <!-- Structured data. Counts are deliberately written as "60+"/"750+" rather than exact
@@ -80,7 +80,7 @@
       "softwareHelp": "https://github.com/DanielTomaro13/sportsdata-mcp",
       "license": "https://opensource.org/licenses/MIT",
       "isAccessibleForFree": true,
-      "description": "An MCP server exposing live sports data and cross-book betting odds from 60+ providers as 750+ tools, usable from Claude Desktop, Cursor or any MCP client.",
+      "description": "An MCP server exposing live sports data and cross-book betting odds from 64 providers as 833 tools, usable from Claude Desktop, Cursor or any MCP client.",
       "publisher": { "@id": "https://sportsdata-ai.com/#org" },
       "offers": {
         "@type": "Offer",
@@ -698,7 +698,7 @@
       .aftr a{flex:none;font-size:13.5px;color:var(--acc2);text-decoration:none;font-weight:600}
     </style>
     <div class="sec-head"><h2>Which agent to leverage</h2>
-      <p>Twenty-eight specialists ship with the app, in six kinds. You rarely have to pick — the
+      <p>Thirty-two specialists ship with the app, in six kinds. You rarely have to pick — the
       orchestrator routes for you — but it's worth knowing what's on the bench.</p></div>
     <div class="agrid">
       <a class="acard" href="agents.html">
@@ -718,9 +718,10 @@
       <a class="acard" href="agents.html#fpl">
         <div class="k">Kind 05</div>
         <h3>Domain agents</h3>
-        <p>Where the competition's rulebook is the hard part, not the data. The <b style="color:var(--ink)">FPL
-        Manager</b> — squad, captaincy, chips — is the worked example, spec and all.</p>
-        <div class="who"><span>fpl_manager</span><span>fantasy_advisor</span></div>
+        <p>Where the competition's rulebook is the hard part, not the data. FPL, ESPN, MyFantasyLeague
+        and Sleeper each get their own; the <b style="color:var(--ink)">FPL Manager</b> is the
+        worked example, spec and all.</p>
+        <div class="who"><span>fpl_manager</span><span>espn_manager</span><span>sleeper_manager</span></div>
       </a>
       <a class="acard" href="agents.html">
         <div class="k">Kind 06</div>
@@ -834,6 +835,8 @@
         <div class="tdesc">All <span data-cat="providers">60</span> providers · ~<span data-cat="tools">753</span> tools — in Claude Desktop, Cursor, or any MCP client. Download, run <b>setup</b>, done.</div>
         <code># now on PyPI — one line in any MCP client:
 uvx sportsdata-mcp serve
+# check what works from where you are:
+uvx sportsdata-mcp coverage
 # or the prebuilt app (no Python):
 #   download, unzip, ./sportsdata-mcp setup</code>
         <a class="buy" href="https://cursor.com/en/install-mcp?name=sportsdata&config=eyJjb21tYW5kIjogInV2eCIsICJhcmdzIjogWyJzcG9ydHNkYXRhLW1jcCIsICJzZXJ2ZSJdfQ==">Add to Cursor →</a>

@@ -15,7 +15,7 @@
 <meta property="og:site_name" content="sportsdata">
 <meta property="og:url" content="https://sportsdata-ai.com/agents.html">
 <meta property="og:title" content="Agent types — which specialist to leverage">
-<meta property="og:description" content="Six kinds of agent, 28 of them in the roster, and a full worked example: the FPL Manager agent from spec file to answer.">
+<meta property="og:description" content="Six kinds of agent, 32 of them in the roster, and a full worked example: the FPL Manager agent from spec file to answer.">
 <meta property="og:image" content="https://sportsdata-ai.com/assets/og-cover.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -205,11 +205,11 @@ footer a { color:var(--dim); }
 
   <h1>Which agent should<br><span class="grad">you leverage?</span></h1>
   <p class="sub">An agent here is three things: a <b>narrow slice of the data plane</b>, a prompt that
-  knows that domain's traps, and a hard budget. Twenty-eight of them ship with the app. This page is
+  knows that domain's traps, and a hard budget. Thirty-two of them ship with the app. This page is
   the map — what each kind is for, when to reach for it, and one worked example end to end.</p>
 
   <div class="stats">
-    <div class="stat"><b>21</b><span>product agents, all free</span></div>
+    <div class="stat"><b>25</b><span>product agents, all free</span></div>
     <div class="stat"><b>7</b><span>ops agents that maintain the platform</span></div>
     <div class="stat"><b>13</b><span>skills they load on demand</span></div>
     <div class="stat"><b>1</b><span>orchestrator that routes for you</span></div>
@@ -246,7 +246,7 @@ footer a { color:var(--dim); }
       <div class="use"><b>Leverage them when:</b> you know the shape of the question — "best price
       across the books", "what's the ladder", "who's out tonight" — and want it answered without a
       routing hop.</div>
-      <div class="who"><span class="a">odds_specialist</span><span class="a">stats_specialist</span><span class="a">racing_analyst</span><span class="a">prediction_market_analyst</span><span class="a">news_scout</span></div>
+      <div class="who"><span class="a">odds_specialist</span><span class="a">stats_specialist</span><span class="a">racing_analyst</span><span class="a">prediction_market_analyst</span><span class="a">news_scout</span><span class="a">live_desk</span></div>
     </div>
 
     <div class="kind">
@@ -278,11 +278,12 @@ footer a { color:var(--dim); }
       <h3>One game, one platform</h3>
       <p>Where a game has its own rulebook, a general agent gives vague answers. FPL has 38 hard
       deadlines, price changes, four chips and a rolling transfer budget; DFS has salary caps and
-      contest structures. Merging those two prompts would make both worse, so they're separate
-      agents.</p>
+      contest structures; ESPN, MyFantasyLeague and Sleeper each have their own waiver systems and
+      their own idea of what a trade is. Merging those prompts would make every one of them vaguer,
+      so each platform gets its own agent.</p>
       <div class="use"><b>Leverage them when:</b> the rules of the competition are the hard part —
       not the data. This is also the kind most worth building yourself.</div>
-      <div class="who"><span class="a">fpl_manager</span><span class="a">fantasy_advisor</span></div>
+      <div class="who"><span class="a">fpl_manager</span><span class="a">espn_manager</span><span class="a">mfl_manager</span><span class="a">sleeper_manager</span><span class="a">fantasy_advisor</span></div>
     </div>
 
     <div class="kind">
@@ -320,6 +321,7 @@ footer a { color:var(--dim); }
         <tr><td class="id">racing_analyst</td><td class="kindcol">Data</td><td><span class="tier">balanced</span></td><td class="what">Meetings, racecards, next-to-jump, results and dividends, futures, SRM, cross-book win/place.</td></tr>
         <tr><td class="id">prediction_market_analyst</td><td class="kindcol">Data</td><td><span class="tier">balanced</span></td><td class="what">Kalshi and Polymarket contracts, and the exchange-vs-book gap once the vig is removed.</td></tr>
         <tr><td class="id">news_scout</td><td class="kindcol">Data</td><td><span class="tier fast">fast</span></td><td class="what">Pre-game intel from X and league news: injuries, team news, weather — confirmed vs chatter.</td></tr>
+        <tr><td class="id">live_desk</td><td class="kindcol">Data</td><td><span class="tier">balanced</span></td><td class="what">In-play: live scores, in-play prices, momentum, and a fair cash-out valuation while a match is running.</td></tr>
         <tr><td class="id">modelling</td><td class="kindcol">Quant</td><td><span class="tier">balanced</span></td><td class="what">Builds and calibrates probability models in the sandbox; persists versions and predictions.</td></tr>
         <tr><td class="id">value_scout</td><td class="kindcol">Quant</td><td><span class="tier fast">fast</span></td><td class="what">+EV selections: calibrated model probabilities against vig-removed market prices.</td></tr>
         <tr><td class="id">arb_hunter</td><td class="kindcol">Quant</td><td><span class="tier fast">fast</span></td><td class="what">Cross-book and exchange-vs-book arbitrage; sets standing arb watches.</td></tr>
@@ -331,6 +333,9 @@ footer a { color:var(--dim); }
         <tr><td class="id">market_steward</td><td class="kindcol">Ledger</td><td><span class="tier fast">fast</span></td><td class="what">Maintains the canonical market dictionary as data; safe aliases applied, ambiguous ones reported.</td></tr>
         <tr><td class="id">concierge</td><td class="kindcol">Ledger</td><td><span class="tier fast">fast</span></td><td class="what">Plain-language explainer — turns the team's findings into jargon-free answers.</td></tr>
         <tr><td class="id">fpl_manager</td><td class="kindcol">Domain</td><td><span class="tier">balanced</span></td><td class="what">Fantasy Premier League: squad review, captaincy, transfers, chip timing. Advisory only — see below.</td></tr>
+        <tr><td class="id">espn_manager</td><td class="kindcol">Domain</td><td><span class="tier">balanced</span></td><td class="what">ESPN fantasy football, basketball, baseball and hockey: lineups, waivers, free agents. Proposes; your policy decides.</td></tr>
+        <tr><td class="id">mfl_manager</td><td class="kindcol">Domain</td><td><span class="tier">balanced</span></td><td class="what">MyFantasyLeague football: lineups, free agents and blind-bid waivers. Proposes; your policy decides.</td></tr>
+        <tr><td class="id">sleeper_manager</td><td class="kindcol">Domain</td><td><span class="tier">balanced</span></td><td class="what">Sleeper leagues: lineup, waiver and trade advice from full league visibility. Advisory — Sleeper has no public write API.</td></tr>
         <tr><td class="id">fantasy_advisor</td><td class="kindcol">Domain</td><td><span class="tier">balanced</span></td><td class="what">DFS and season-long fantasy: projections from stats, salary-cap lineup optimisation, player research.</td></tr>
         <tr><td class="id">generalist</td><td class="kindcol">Meta</td><td><span class="tier">balanced</span></td><td class="what">The catch-all. Solves what no specialist covers, then writes reusable skills from what it learned.</td></tr>
         <tr><td class="id">agent_builder</td><td class="kindcol">Meta</td><td><span class="tier">balanced</span></td><td class="what">Builds a custom agent from a plain-English goal: drafts the prompt, picks the data and skills, versions it.</td></tr>

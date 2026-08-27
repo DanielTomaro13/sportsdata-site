@@ -2074,7 +2074,7 @@
    "byo": false,
    "proxied": false,
    "verified": true,
-   "count": 19,
+   "count": 20,
    "tools": [
     {
      "name": "betr_all_promotions",
@@ -2260,6 +2260,23 @@
       }
      ],
      "example": "{RaceFormV2:{RaceNo, RaceName, NumberOfRunners, Distance, Course, RaceComment, Runners:[...]}}"
+    },
+    {
+     "name": "betr_sgm_price",
+     "desc": "PRICE A SAME GAME MULTI you choose \u2014 give it two or more selections from one BetR match, get the correlation-adjusted combined price. Prices combinations BetR has not pre-built (for the ones it has, see betr_pop_sgm_bet_data).",
+     "args": [
+      {
+       "n": "Markets",
+       "t": "json",
+       "r": true
+      },
+      {
+       "n": "MasterEventID",
+       "t": "integer",
+       "r": false
+      }
+     ],
+     "example": "{Price: 2.2, ErrorNo: 0}  \u2014 that is the WHOLE body on success; there is no echo of the legs. VERIFIED live 2026-08-27 against AFL Western Bulldogs v Collingwood (MasterEventId 2255977), unauthenticated.\n\nTHE PRICE IS NOT THE PRODUCT OF THE LEGS. Measured on that fixture, BetR's adjustment ran from -9.7% to +4.9% and went BOTH ways: Bulldogs (1.95) with Under 139.5 (6.25) priced 11.00 against a nai"
     },
     {
      "name": "betr_sports_category",
@@ -3727,7 +3744,7 @@
    "byo": false,
    "proxied": false,
    "verified": true,
-   "count": 16,
+   "count": 17,
    "tools": [
     {
      "name": "entain_cms_entries",
@@ -3922,6 +3939,18 @@
       }
      ],
      "example": "{facets:{barrier:{buckets}, country:{buckets}, jockey:{buckets}, trainer:{buckets}}}"
+    },
+    {
+     "name": "entain_sgm_price",
+     "desc": "PRICE A SAME GAME MULTI you choose \u2014 give it selections from one Entain (Ladbrokes/Neds) event, get the correlation-adjusted combined price. Prices combinations the book has not pre-built (for those, see entain_graphql_call SportingEventPopularSameGameMultis). Several events can be priced in one call.",
+     "args": [
+      {
+       "n": "same_game_multies",
+       "t": "json",
+       "r": true
+      }
+     ],
+     "example": "{prices:{<eventId>:{available: true, odds:{numerator: 27, denominator: 10}}}}  \u2014 keyed by event id, one entry per event you asked about. VERIFIED live 2026-08-27 against AFL Melbourne v Carlton (event eccdc4f5-e01e-4aca-afab-570869b53702), unauthenticated.\n\nODDS ARE FRACTIONAL AND DECIMAL = numerator/denominator + 1. `27/10` is 3.70 \u2014 not 2.7, and not 27. Confirmed against the site's own displayed"
     },
     {
      "name": "entain_sport_event_card",
@@ -5355,7 +5384,7 @@
    "byo": false,
    "proxied": false,
    "verified": true,
-   "count": 6,
+   "count": 7,
    "tools": [
     {
      "name": "fanduel_racing_call",
@@ -5447,6 +5476,23 @@
       }
      ],
      "example": "{openDate, homeTeam:{shortName, abbreviation, score}, awayTeam:{...}, comp, mediaTypes}"
+    },
+    {
+     "name": "fanduel_sgp_price",
+     "desc": "PRICE A SAME GAME PARLAY you choose \u2014 give it two or more selections from one FanDuel event and get the correlation-adjusted combined price. Read the entry with `isSGM: true`; the SINGLEs alongside it are the individual leg prices, not the parlay.",
+     "args": [
+      {
+       "n": "web_key",
+       "t": "string",
+       "r": false
+      },
+      {
+       "n": "betLegs",
+       "t": "json",
+       "r": true
+      }
+     ],
+     "example": "{respCode: 'SUCCESS', betCombinations:[{betType, isSGM, features, winAvgOdds:{trueOdds:{decimalOdds:{decimalOdds}}, americanDisplayOdds}, legCombinations:[\u2026]}], betFailures:[\u2026]}"
     }
    ]
   },
@@ -11483,7 +11529,7 @@
        "r": true
       }
      ],
-     "example": "[{key, matchupId, period, cutoffAt, limits:[{amount, type}], prices:[{designation, points, price}]}]  (top-level array; price is American odds)"
+     "example": "Same shape as pinnacle_matchup_markets: [{key, type, period, prices:[{designation, price}], limits, status, cutoffAt}]. Prices are AMERICAN odds.\n\n\u26a0 VERIFIED 2026-08-30: this returns data IDENTICAL to pinnacle_matchup_markets \u2014 same markets, same prices, same limits, byte-for-byte on every matchup tested. Pinnacle does NOT apply a correlation adjustment to parlays, so a combination's price is simp"
     },
     {
      "name": "pinnacle_matchup_related",
@@ -11579,7 +11625,7 @@
    "byo": false,
    "proxied": false,
    "verified": true,
-   "count": 24,
+   "count": 25,
    "tools": [
     {
      "name": "pointsbet_competition_events",
@@ -11625,7 +11671,7 @@
        "r": true
       }
      ],
-     "example": "{key, name, competitionName, startsAt, fixedOddsMarkets:[{name, outcomes:[{name, price}]}], prePricedSgm:{}, homeTeamStats:{}}"
+     "example": "{key, name, competitionName, startsAt, sgmStatus, fixedOddsMarkets:[{key, name, eventClass, enableCorrelatedMulti, outcomes:[{key, name, price, isOpenForBetting}]}], sgmCollisionGroups:[], prePricedSgm:{}, homeTeamStats:{}}  \u2014 82 markets and ~4MB on a verified AFL fixture, so ask for the markets you need rather than the whole event where you can.\n\nTHIS IS WHERE SGM LEG IDS COME FROM: `fixedOddsMar"
     },
     {
      "name": "pointsbet_event_search",
@@ -11861,6 +11907,23 @@
       }
      ],
      "example": "[{date, racingType, venue:{name, stateCode}, tips:[{tipster:{name}, links}]}]"
+    },
+    {
+     "name": "pointsbet_sgm_price",
+     "desc": "PRICE A SAME GAME MULTI you choose \u2014 give it selections from one PointsBet event, get the correlation-adjusted combined price. Prices combinations PointsBet has not pre-built (for the ones it has, see pointsbet_preprice_multis).",
+     "args": [
+      {
+       "n": "eventKey",
+       "t": "string",
+       "r": true
+      },
+      {
+       "n": "selectedOutcomes",
+       "t": "json",
+       "r": true
+      }
+     ],
+     "example": "{success: true, price: 3.6, message: null, invalidSelections: null}"
     },
     {
      "name": "pointsbet_sport_competitions",
@@ -13825,7 +13888,7 @@
    "byo": false,
    "proxied": false,
    "verified": true,
-   "count": 44,
+   "count": 45,
    "tools": [
     {
      "name": "sportsbet_bet_live",
@@ -14322,6 +14385,33 @@
      "desc": "Current safer-gambling message block for the site.",
      "args": [],
      "example": "{message:{title, body}}"
+    },
+    {
+     "name": "sportsbet_sgm_price",
+     "desc": "PRICE A SAME GAME MULTI you choose \u2014 give it legs from one event, get the combined price back. The only tool here that prices a combination the book has not already built.",
+     "args": [
+      {
+       "n": "classExternalId",
+       "t": "integer",
+       "r": true
+      },
+      {
+       "n": "competitionExternalId",
+       "t": "integer",
+       "r": true
+      },
+      {
+       "n": "eventExternalId",
+       "t": "integer",
+       "r": true
+      },
+      {
+       "n": "outcomesExternalIds",
+       "t": "json",
+       "r": true
+      }
+     ],
+     "example": "{price:{quoteId, numerator, denominator}}"
     },
     {
      "name": "sportsbet_sport_card_legacy",
@@ -15140,7 +15230,7 @@
    "byo": false,
    "proxied": false,
    "verified": true,
-   "count": 24,
+   "count": 25,
    "tools": [
     {
      "name": "tab_cms_call",
@@ -15562,6 +15652,33 @@
       }
      ],
      "example": "{id, name, displayName, competitions:[{id, name, hasMarkets, _links}], _links}"
+    },
+    {
+     "name": "tab_sgm_price",
+     "desc": "PRICE A SAME GAME MULTI you choose \u2014 give it propositions from one match, get the combined price and a validation matrix back. Prices combinations TAB has not pre-built.",
+     "args": [
+      {
+       "n": "jurisdiction",
+       "t": "string",
+       "r": true
+      },
+      {
+       "n": "channel",
+       "t": "string",
+       "r": false
+      },
+      {
+       "n": "bets",
+       "t": "json",
+       "r": true
+      },
+      {
+       "n": "returnValidationMatrix",
+       "t": "boolean",
+       "r": false
+      }
+     ],
+     "example": "{bets:[{status:'ok', legs:[{odds:{decimal:'15.00'}, propositions:[\u2026], redundantPropositions:[{propositionId, status:'redundant'|'valid'}]}]}]}"
     },
     {
      "name": "tab_sport",
@@ -16490,7 +16607,7 @@
    "byo": false,
    "proxied": false,
    "verified": true,
-   "count": 4,
+   "count": 5,
    "tools": [
     {
      "name": "unibet_kambi_call",
@@ -16563,6 +16680,38 @@
       }
      ],
      "example": ""
+    },
+    {
+     "name": "unibet_sgm_price",
+     "desc": "PRICE A SAME GAME MULTI you choose \u2014 give it two or more outcome ids from one Unibet/Kambi event and get the correlation-adjusted Bet Builder price, plus the list of outcomes eligible to join it. Prices combinations Unibet has not pre-built (for those, see unibet_kambi_call operation='event_prepack').",
+     "args": [
+      {
+       "n": "eventId",
+       "t": "integer",
+       "r": true
+      },
+      {
+       "n": "outcomeIds",
+       "t": "string",
+       "r": true
+      },
+      {
+       "n": "lang",
+       "t": "string",
+       "r": false
+      },
+      {
+       "n": "market",
+       "t": "string",
+       "r": false
+      },
+      {
+       "n": "channel_id",
+       "t": "string",
+       "r": false
+      }
+     ],
+     "example": "{eventId, selectedOutcomeIds:[\u2026], selectedOdds:{decimal: 3400, american, fractional}, combinableOutcomeIds:[\u2026]}"
     }
    ]
   },

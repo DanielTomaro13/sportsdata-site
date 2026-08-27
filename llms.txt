@@ -1,7 +1,7 @@
 # sportsdata
 
 > A free, open-source Model Context Protocol (MCP) server that gives any AI client live
-> sports data and cross-book betting odds. Over 60 providers and 750 tools. MIT licensed,
+> sports data and cross-book betting odds. 64 providers and 833 tools. MIT licensed,
 > no account and no API key required. Runs on the user's own machine.
 
 sportsdata exposes two things: a **data plane** (the MCP server, usable from Claude Desktop,
@@ -25,10 +25,10 @@ their home region.
 - [Home](https://sportsdata-ai.com/): What the MCP server is, what it covers, and how to install it.
 - [Browse every tool](https://sportsdata-ai.com/#feeds): The full tool catalogue by provider, with parameters and sample responses.
 - [Get it](https://sportsdata-ai.com/#get): Install instructions for the MCP data plane and the agent app.
-- [FAQ](https://sportsdata-ai.com/#faq): What MCP is, cost, coverage, installation, privacy.
-- [Agent types](https://sportsdata-ai.com/agents.html): The 28-agent roster grouped into six kinds (router, data specialists, quant, guardrails, domain, meta), the anatomy of an agent spec, and the FPL Manager agent as a full worked example.
-- [Racing board](https://sportsdata-ai.com/board/): Live racing money-flow terminal — firmers, fair price, value across Sportsbet, PointsBet and Betfair.
-- [Sports board](https://sportsdata-ai.com/sports/): Team-sports terminal using prediction markets and the exchange as the sharp line.
+- [About / FAQ](https://sportsdata-ai.com/about.html): How the platform works — one tool surface over every provider, the agent team, grounded answers — plus what MCP is, cost, coverage, installation and privacy.
+- [Agent types](https://sportsdata-ai.com/agents.html): The 32-agent roster grouped into six kinds (router, data specialists, quant, guardrails, domain, meta), the anatomy of an agent spec, and the FPL Manager agent as a full worked example.
+- [Racing board](https://sportsdata-ai.com/board/): Live racing money-flow terminal, running on live data — firmers, fair price, value across Sportsbet, PointsBet and Betfair. Falls back to a captured replay if the backend is unreachable.
+- [Sports board](https://sportsdata-ai.com/sports/): Team-sports terminal on live data, using prediction markets and the exchange as the sharp line, plus a same-game-multi pricer.
 - [Search](https://sportsdata-ai.com/search.html): Search the site and the full tool catalogue.
 - [Sitemap](https://sportsdata-ai.com/sitemap.html): Every page in one list.
 
