@@ -2074,7 +2074,7 @@
    "byo": false,
    "proxied": false,
    "verified": true,
-   "count": 20,
+   "count": 19,
    "tools": [
     {
      "name": "betr_all_promotions",
@@ -2260,23 +2260,6 @@
       }
      ],
      "example": "{RaceFormV2:{RaceNo, RaceName, NumberOfRunners, Distance, Course, RaceComment, Runners:[...]}}"
-    },
-    {
-     "name": "betr_sgm_price",
-     "desc": "PRICE A SAME GAME MULTI you choose \u2014 give it two or more selections from one BetR match, get the correlation-adjusted combined price. Prices combinations BetR has not pre-built (for the ones it has, see betr_pop_sgm_bet_data).",
-     "args": [
-      {
-       "n": "Markets",
-       "t": "json",
-       "r": true
-      },
-      {
-       "n": "MasterEventID",
-       "t": "integer",
-       "r": false
-      }
-     ],
-     "example": "{Price: 2.2, ErrorNo: 0}  \u2014 that is the WHOLE body on success; there is no echo of the legs. VERIFIED live 2026-08-27 against AFL Western Bulldogs v Collingwood (MasterEventId 2255977), unauthenticated.\n\nTHE PRICE IS NOT THE PRODUCT OF THE LEGS. Measured on that fixture, BetR's adjustment ran from -9.7% to +4.9% and went BOTH ways: Bulldogs (1.95) with Under 139.5 (6.25) priced 11.00 against a nai"
     },
     {
      "name": "betr_sports_category",
@@ -3744,7 +3727,7 @@
    "byo": false,
    "proxied": false,
    "verified": true,
-   "count": 17,
+   "count": 16,
    "tools": [
     {
      "name": "entain_cms_entries",
@@ -3939,18 +3922,6 @@
       }
      ],
      "example": "{facets:{barrier:{buckets}, country:{buckets}, jockey:{buckets}, trainer:{buckets}}}"
-    },
-    {
-     "name": "entain_sgm_price",
-     "desc": "PRICE A SAME GAME MULTI you choose \u2014 give it selections from one Entain (Ladbrokes/Neds) event, get the correlation-adjusted combined price. Prices combinations the book has not pre-built (for those, see entain_graphql_call SportingEventPopularSameGameMultis). Several events can be priced in one call.",
-     "args": [
-      {
-       "n": "same_game_multies",
-       "t": "json",
-       "r": true
-      }
-     ],
-     "example": "{prices:{<eventId>:{available: true, odds:{numerator: 27, denominator: 10}}}}  \u2014 keyed by event id, one entry per event you asked about. VERIFIED live 2026-08-27 against AFL Melbourne v Carlton (event eccdc4f5-e01e-4aca-afab-570869b53702), unauthenticated.\n\nODDS ARE FRACTIONAL AND DECIMAL = numerator/denominator + 1. `27/10` is 3.70 \u2014 not 2.7, and not 27. Confirmed against the site's own displayed"
     },
     {
      "name": "entain_sport_event_card",
@@ -5384,7 +5355,7 @@
    "byo": false,
    "proxied": false,
    "verified": true,
-   "count": 7,
+   "count": 6,
    "tools": [
     {
      "name": "fanduel_racing_call",
@@ -5476,23 +5447,6 @@
       }
      ],
      "example": "{openDate, homeTeam:{shortName, abbreviation, score}, awayTeam:{...}, comp, mediaTypes}"
-    },
-    {
-     "name": "fanduel_sgp_price",
-     "desc": "PRICE A SAME GAME PARLAY you choose \u2014 give it two or more selections from one FanDuel event and get the correlation-adjusted combined price. Read the entry with `isSGM: true`; the SINGLEs alongside it are the individual leg prices, not the parlay.",
-     "args": [
-      {
-       "n": "web_key",
-       "t": "string",
-       "r": false
-      },
-      {
-       "n": "betLegs",
-       "t": "json",
-       "r": true
-      }
-     ],
-     "example": "{respCode: 'SUCCESS', betCombinations:[{betType, isSGM, features, winAvgOdds:{trueOdds:{decimalOdds:{decimalOdds}}, americanDisplayOdds}, legCombinations:[\u2026]}], betFailures:[\u2026]}"
     }
    ]
   },
@@ -16607,7 +16561,7 @@
    "byo": false,
    "proxied": false,
    "verified": true,
-   "count": 5,
+   "count": 4,
    "tools": [
     {
      "name": "unibet_kambi_call",
@@ -16680,38 +16634,6 @@
       }
      ],
      "example": ""
-    },
-    {
-     "name": "unibet_sgm_price",
-     "desc": "PRICE A SAME GAME MULTI you choose \u2014 give it two or more outcome ids from one Unibet/Kambi event and get the correlation-adjusted Bet Builder price, plus the list of outcomes eligible to join it. Prices combinations Unibet has not pre-built (for those, see unibet_kambi_call operation='event_prepack').",
-     "args": [
-      {
-       "n": "eventId",
-       "t": "integer",
-       "r": true
-      },
-      {
-       "n": "outcomeIds",
-       "t": "string",
-       "r": true
-      },
-      {
-       "n": "lang",
-       "t": "string",
-       "r": false
-      },
-      {
-       "n": "market",
-       "t": "string",
-       "r": false
-      },
-      {
-       "n": "channel_id",
-       "t": "string",
-       "r": false
-      }
-     ],
-     "example": "{eventId, selectedOutcomeIds:[\u2026], selectedOdds:{decimal: 3400, american, fractional}, combinableOutcomeIds:[\u2026]}"
     }
    ]
   },

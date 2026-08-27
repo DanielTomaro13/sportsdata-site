@@ -1,0 +1,44 @@
+name: catalogue drift
+
+# WHEN this runs is the whole design.
+#
+# Drift here is not caused by anything happening in THIS repository. It is caused by a
+# release shipping in sportsdata-mcp while catalogue.json stays where it was. A
+# push-triggered check would therefore almost never fire at the moment it matters — the
+# site repo is idle precisely when the drift appears — and would give the comforting
+# green tick of a check that never actually looked.
+#
+# So the schedule is the real trigger. Push and manual runs are conveniences on top.
+on:
+  schedule:
+    # Mondays, 20:00 UTC (Tuesday morning AEST). Weekly is enough: the cost of drift is
+    # a page that undersells or overstates for a few days, not an outage.
+    - cron: "0 20 * * 1"
+  push:
+    paths:
+      - catalogue.json
+      - scripts/check-catalogue.py
+      - .github/workflows/catalogue-drift.yml
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      # No version pin, deliberately: the question this job asks is "does the site match
+      # what someone installing RIGHT NOW would get", and that is always the latest
+      # release. Pinning would test a version nobody is installing.
+      - name: Install the published package
+        run: pip install --quiet --upgrade sportsdata-mcp
+
+      - name: Compare catalogue.json against it
+        run: python3 scripts/check-catalogue.py
