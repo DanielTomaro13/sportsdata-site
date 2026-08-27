@@ -31,6 +31,12 @@ import sys
 
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 CATALOGUE = ROOT / "catalogue.json"
+# The homepage's big counters are NOT driven by catalogue.json. They come from this
+# file's `stats` block, which nothing regenerates automatically, and the first version of
+# this check did not look at it — so while the catalogue was being kept honest to the
+# tool, the three numbers a visitor actually reads first sat at 60/753/146 from 11 August.
+# Checking one and not the other is how a page ends up self-contradictory.
+FALLBACK = ROOT / "demo-fallback.json"
 
 FIX = (
     "To fix, in the sportsdata-agents checkout:\n"
@@ -64,17 +70,39 @@ def main() -> int:
     prov_missing = released_providers - published_providers
     prov_phantom = published_providers - released_providers
 
-    if not (missing or phantom or prov_missing or prov_phantom):
+    # The counters are a snapshot, so they are checked on the numbers rather than by
+    # name. `groups` is the one that drifts unnoticed: it is not derivable from the other
+    # two, so nothing else on the page contradicts it when it goes stale.
+    stats = json.loads(FALLBACK.read_text()).get("stats") or {}
+    released_groups = {t.group for s_ in specs for t in s_.all_tools()}
+    stat_drift = [
+        (k, stats.get(k), actual)
+        for k, actual in (("providers", len(released_providers)),
+                          ("tools", len(released_tools)),
+                          ("groups", len(released_groups)))
+        if stats.get(k) != actual
+    ]
+
+    if not (missing or phantom or prov_missing or prov_phantom or stat_drift):
         print(f"catalogue.json matches the released package: "
               f"{len(published_providers)} providers, {len(published_tools)} tools")
+        print(f"demo-fallback.json counters agree: "
+              f"{stats.get('providers')} / {stats.get('tools')} / {stats.get('groups')} groups")
         return 0
 
-    print(
-        f"catalogue.json does NOT match the released package.\n"
-        f"  site:     {len(published_providers)} providers, {len(published_tools)} tools\n"
-        f"  installed:{len(released_providers):>3} providers, {len(released_tools)} tools",
-        file=sys.stderr,
-    )
+    catalogue_drifted = bool(missing or phantom or prov_missing or prov_phantom)
+    # Name the file that is actually wrong. Reporting "catalogue.json does NOT match"
+    # for a counter-only drift sends the reader to regenerate a file that is already
+    # correct, and prints two identical lines while doing it.
+    subject = "catalogue.json and the homepage counters do" if catalogue_drifted and stat_drift else (
+        "catalogue.json does" if catalogue_drifted else "the homepage counters do")
+    print(f"{subject} NOT match the released package.", file=sys.stderr)
+    if catalogue_drifted:
+        print(
+            f"  site:      {len(published_providers)} providers, {len(published_tools)} tools\n"
+            f"  installed: {len(released_providers)} providers, {len(released_tools)} tools",
+            file=sys.stderr,
+        )
     # Phantoms first: advertising something a visitor cannot get is the worse half.
     for label, items in (
         ("advertised but NOT installable", sorted(phantom)),
@@ -85,6 +113,11 @@ def main() -> int:
         if items:
             shown = ", ".join(items[:12]) + (f" … +{len(items) - 12} more" if len(items) > 12 else "")
             print(f"  {label}: {shown}", file=sys.stderr)
+    for key, claimed, actual in stat_drift:
+        print(f"  demo-fallback.json stats.{key}: says {claimed}, actual {actual}", file=sys.stderr)
+    if stat_drift:
+        print("  (these are the homepage's big counters — edit the `stats` block, or\n"
+              "   re-record with sportsdata-agents' scripts/record-demo.py)", file=sys.stderr)
     print(f"\n{FIX}", file=sys.stderr)
     return 1
 
