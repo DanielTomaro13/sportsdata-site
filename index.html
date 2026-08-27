@@ -91,7 +91,7 @@
     },
     {
       "@type": "FAQPage",
-      "@id": "https://sportsdata-ai.com/#faq",
+      "@id": "https://sportsdata-ai.com/about.html#faq",
       "mainEntity": [
         {
           "@type": "Question",
@@ -463,6 +463,17 @@
   .miniboard th { color: var(--dim); font-size: 11px; text-transform: uppercase; letter-spacing: .5px; }
   .miniboard td.bp { color: var(--acc3); font-weight: 700; }
   .am .meta { font-size: 11.5px; color: var(--dim); font-family: var(--mono); margin-top: 8px; }
+
+/* live-board strip: the boards are real-time now — say so above the fold */
+.liveboards{display:flex;gap:12px;flex-wrap:wrap;justify-content:center;margin:18px 0 4px}
+.liveboards a{display:inline-flex;align-items:center;gap:8px;font-size:13.5px;font-weight:600;
+  color:var(--ink);text-decoration:none;border:1px solid var(--card-border);border-radius:999px;
+  padding:8px 16px;background:rgba(255,255,255,.03);transition:border-color .2s,transform .2s}
+.liveboards a:hover{border-color:var(--acc2);transform:translateY(-1px)}
+.livedot{width:7px;height:7px;border-radius:50%;background:#2ecc71;
+  box-shadow:0 0 0 0 rgba(46,204,113,.5);animation:livepulse 2s infinite}
+@keyframes livepulse{0%{box-shadow:0 0 0 0 rgba(46,204,113,.45)}70%{box-shadow:0 0 0 7px rgba(46,204,113,0)}100%{box-shadow:0 0 0 0 rgba(46,204,113,0)}}
+@media (prefers-reduced-motion:reduce){.livedot{animation:none}}
 </style>
 </head>
 <body>
@@ -481,7 +492,7 @@
       <a href="agents.html">Agents</a>
       <a href="board/">Racing board</a>
       <a href="sports/">Sports board</a>
-      <a href="#faq">FAQ</a>
+      <a href="/about.html">How it works</a>
       <a href="#get">Get it</a>
       <a href="search.html">Search</a>
     </div>
@@ -501,6 +512,10 @@
       <a class="btn primary" href="#get">Download free</a>
       <a class="btn ghost" href="https://github.com/DanielTomaro13/sportsdata-mcp">GitHub ↗</a>
       <a class="btn ghost" href="#demo">Watch it work</a>
+    </div>
+    <div class="liveboards">
+      <a href="/board/"><span class="livedot"></span>LIVE&nbsp;· Racing money-flow terminal</a>
+      <a href="/sports/"><span class="livedot"></span>LIVE&nbsp;· Sports sharp-line board</a>
     </div>
     <div class="llms">works with any MCP client —
       <span class="l">Claude</span><span class="l">Cursor</span><span class="l">GPT</span>
@@ -753,21 +768,6 @@
     </div>
   </section>
 
-  <section id="how">
-    <div class="sec-head"><h2>How it works</h2></div>
-    <div class="pipeline" id="pipeline">
-      <div class="step"><h4>Connect any LLM</h4>
-        <p>Bring your own Claude, GPT or Gemini key — or plug the data plane straight
-        into your own client as an MCP server.</p></div>
-      <div class="step"><h4>Agents query live data</h4>
-        <p>Specialist agents pull from <span data-cat="providers">60</span> providers — bookmakers, prediction markets, official league APIs,
-        racing &amp; fantasy feeds — through one capability-tagged tool surface.</p></div>
-      <div class="step"><h4>Grounded answers</h4>
-        <p>Every number traces to a tool result, verified before it reaches you.
-        Budgets cap every run. No invented facts, ever.</p></div>
-    </div>
-  </section>
-
   <section id="app">
     <div class="sec-head"><h2>The app on your machine <span style="font-size:.5em;vertical-align:middle;color:var(--warn,#fbbf24);border:1px solid rgba(251,191,36,.35);border-radius:999px;padding:3px 10px;letter-spacing:.04em;text-transform:uppercase">Free download</span></h2></div>
     <p style="text-align:center;color:var(--dim);max-width:640px;margin:-6px auto 14px">
@@ -883,74 +883,6 @@ uvx sportsdata-mcp serve
         <p>Prediction markets and the exchange as the sharp line — Kalshi, Polymarket, Betfair, Pinnacle — with bookmakers measured against it for value.</p>
         <span class="go">Open the sports terminal</span>
       </a>
-    </div>
-  </section>
-
-  <section id="faq">
-    <style>
-      .faq{max-width:820px;margin:0 auto}
-      .faq details{border-bottom:1px solid var(--card-border);padding:4px 0}
-      .faq summary{cursor:pointer;list-style:none;padding:18px 30px 18px 0;font-size:16.5px;
-        font-weight:600;color:var(--ink);position:relative}
-      .faq summary::-webkit-details-marker{display:none}
-      .faq summary::after{content:"+";position:absolute;right:4px;top:16px;font-size:22px;
-        font-weight:400;color:var(--acc2)}
-      .faq details[open] summary::after{content:"−"}
-      .faq .a{padding:0 0 20px;color:var(--dim);font-size:15px;line-height:1.7;max-width:74ch}
-      .faq .a code{font-family:var(--mono);font-size:13px;background:rgba(255,255,255,.06);
-        border:1px solid var(--card-border);border-radius:6px;padding:2px 7px}
-      .faq .a a{color:var(--acc2)}
-    </style>
-    <div class="sec-head"><h2>Questions, answered</h2></div>
-    <div class="faq">
-      <details open>
-        <summary>What is an MCP server for sports data?</summary>
-        <div class="a">The Model Context Protocol (MCP) is an open standard that lets an AI client call
-        external tools. sportsdata is an MCP server that exposes live sports data and bookmaker odds
-        as tools, so an assistant like Claude Desktop or Cursor can fetch real fixtures, stats and
-        prices instead of guessing from memory.</div>
-      </details>
-      <details>
-        <summary>How much does sportsdata cost?</summary>
-        <div class="a">Nothing. Both the MCP data plane and the agent workbench app are free and MIT
-        licensed. There is no account and no API key to buy. If you use the agent app you supply your
-        own model key, and you pay your model provider directly for that usage.
-        <a href="https://ko-fi.com/danieltomaro" target="_blank" rel="noopener">Donations</a> are
-        voluntary and unlock nothing.</div>
-      </details>
-      <details>
-        <summary>Which sports and bookmakers are covered?</summary>
-        <div class="a">Over <span data-cat="providers">60</span> providers. Sport and stats feeds
-        cover AFL, NRL, NBA, MLB, NFL, NHL, EPL, cricket, golf, tennis, F1, UFC, and horse, harness
-        and greyhound racing. Odds come from bookmakers including Sportsbet, TAB, Pinnacle, Unibet,
-        PointsBet, Ladbrokes, Neds, betr, Dabble and FanDuel, plus odds aggregators and the Kalshi
-        and Polymarket prediction markets. <a href="#feeds">Browse every tool</a>.</div>
-      </details>
-      <details>
-        <summary>How do I install it in Claude Desktop or Cursor?</summary>
-        <div class="a">The server is published on PyPI, so a single line wires it into any MCP client:
-        <code>uvx sportsdata-mcp serve</code>. There is also a prebuilt app that needs no Python —
-        download it, unzip, and run <code>./sportsdata-mcp setup</code>. See <a href="#get">Get it</a>.</div>
-      </details>
-      <details>
-        <summary>Do I need my own API keys?</summary>
-        <div class="a">For most providers, no. A subset of feeds require a key you obtain yourself
-        from that provider — those are marked with a 🔑 in the tool browser above. Everything else
-        works with no credentials at all.</div>
-      </details>
-      <details>
-        <summary>Does sportsdata give betting advice?</summary>
-        <div class="a">No. It returns data — prices, stats, fixtures and model outputs — for
-        information only. Nothing on this site or in the tools is betting or financial advice, and the
-        service is for adults aged 18 and over. Gamble responsibly.</div>
-      </details>
-      <details>
-        <summary>Is my data sent anywhere?</summary>
-        <div class="a">No. The MCP server runs on your own machine and talks directly to the upstream
-        data providers, so your conversations and your model key never reach us. This website uses
-        Cloudflare Web Analytics for page counts, which sets no cookies, does no fingerprinting and
-        does not track you across other sites — see the <a href="privacy.html">privacy policy</a>.</div>
-      </details>
     </div>
   </section>
 

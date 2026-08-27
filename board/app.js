@@ -3,7 +3,7 @@
 (() => {
   const cfg = window.MF_CONFIG || {};
   const qs = new URLSearchParams(location.search);
-  const state = { board: [], movers: [], value: [], scores: null, selected: null, expanded: null, details: {}, codeFilter: "ALL", confirmedOnly: false, mode: "connecting" };
+  const state = { board: [], movers: [], value: [], firm: [], scores: null, follows: null, selected: null, expanded: null, details: {}, codeFilter: "ALL", confirmedOnly: false, followFilter: "ALL", mode: "connecting" };
   const flash = {}; // `${key}:${num}` -> last share, for cell flashing
 
   const $ = (id) => document.getElementById(id);
@@ -39,8 +39,11 @@
       state.board = msg.board || [];
       state.movers = msg.movers || [];
       state.value = msg.value || [];
+      state.firm = msg.firm || [];
+      state.nextUp = msg.next_up || null;
       state.scores = msg.scores || null;
-      renderScores();
+      state.follows = msg.follows || null;
+      renderScores(); renderFollows(); renderFirm();
       // Drop cached detail for races that have left the board (bounds memory over a day).
       const liveKeys = new Set(state.board.map((r) => r.race_key));
       for (const k of Object.keys(state.details)) {
@@ -54,6 +57,7 @@
       }
     } else if (msg.type === "race") {
       state.details[msg.race_key] = msg.detail;
+      if (!msg.detail) state.detailReason = msg.reason || null;
       if (msg.race_key === state.selected) renderDetail();
     }
   }
@@ -78,7 +82,7 @@
     window.__sub = (k) => { const f = frames[i % frames.length]; if (f.races && f.races[k]) apply({ type: "race", race_key: k, detail: f.races[k] }); };
     const tick = () => {
       const f = frames[i % frames.length];
-      apply({ type: "board", board: f.board, movers: f.movers, value: f.value || [], scores: f.scores });
+      apply({ type: "board", board: f.board, movers: f.movers, value: f.value || [], firm: f.firm || [], scores: f.scores, follows: f.follows });
       if (state.selected && f.races && f.races[state.selected]) apply({ type: "race", race_key: state.selected, detail: f.races[state.selected] });
       i++;
     };
@@ -103,7 +107,8 @@
     const matched = b.reduce((s, r) => s + (r.bf_total_matched || 0), 0);
     $("s-matched").textContent = matched ? money(matched) : "–";
     const next = [...b].filter((r) => r.status === "OPEN").sort((a, z) => new Date(a.start_time) - new Date(z.start_time))[0] || b[0];
-    $("s-next").textContent = next ? ttg(next.start_time) : "–";
+    $("s-next").textContent = next ? ttg(next.start_time)
+      : (state.nextUp && state.nextUp.start_time ? ttg(state.nextUp.start_time) : "–");
   }
 
   // ---------- scorecard (signal hit-rate) ----------
@@ -118,13 +123,91 @@
       const roi = d.roi, pnl = d.profit;
       return `<tr title="${d.bets || 0} bets · bank $${d.bankroll}"><td>${label} <span class="sn">${d.n}</span></td><td>${d.win_pct != null ? d.win_pct + "%" : "–"}</td><td class="${roi != null ? sign(roi) : "mut"}">${roi != null ? (roi > 0 ? "+" : "") + roi + "%" : "–"}</td><td class="${pnl != null ? sign(pnl) : "mut"}">${pnl != null ? (pnl >= 0 ? "+$" : "−$") + Math.abs(pnl).toFixed(0) : "–"}</td></tr>`;
     };
-    el.innerHTML = `<div class="bankline">flat $${s.stake} bets · $${s.bankroll} bank · best price</div>
+    el.innerHTML = `<div class="bankline">½-Kelly stakes · $${s.bankroll} bank · edge @ best price</div>
       <table class="scoretbl"><thead><tr><th></th><th>WIN</th><th>ROI</th><th>P&amp;L</th></tr></thead><tbody>
       ${row("PICK", s.pick)}
       ${row('<span class="up">✓</span> CONF', s.confirmed)}
       ${row('<span class="amberh">◆</span> VALUE', s.value)}
       ${row("FAV", s.favourite)}
     </tbody></table>`;
+  }
+
+  // ---------- follower ledger (committed, immutable, ½-Kelly) ----------
+  function renderFollows() {
+    const el = $("follows"); if (!el) return;
+    const f = state.follows;
+    const cnt = $("follow-count");
+    if (!f || !f.n) {
+      el.innerHTML = `<div class="noscore">no committed selections yet · strict bar: ≥3✓ + value</div>`;
+      if (cnt) cnt.textContent = "";
+      return;
+    }
+    if (cnt) cnt.textContent = f.n + (f.pending ? " · " + f.pending + " live" : "");
+    const sign = (x) => (x > 0 ? "up" : x < 0 ? "down" : "mut");
+    const CODE = { R: "R", G: "G", H: "H" };
+    const st = (e) => {
+      if (e.status === "won") return `<span class="fl-won">WON</span>`;
+      if (e.status === "lost") return `<span class="fl-lost">LOST</span>`;
+      if (e.status === "void") return `<span class="fl-void">VOID</span>`;
+      return `<span class="fl-pend">● LIVE</span>`;
+    };
+    // LIVE = committed, race not yet resolved; DONE = settled (won/lost/void).
+    const ff = state.followFilter;
+    const entries = (f.entries || []).filter((e) =>
+      ff === "LIVE" ? e.status === "pending" : ff === "DONE" ? e.status !== "pending" : true);
+    const rows = entries.map((e) => {
+      const venue = esc(e.venue || "") + (e.race_no ? " R" + e.race_no : "");
+      const pnl = e.pnl;
+      const pnlCell = pnl == null ? "" :
+        `<span class="${sign(pnl)}">${pnl >= 0 ? "+$" : "−$"}${Math.abs(pnl).toFixed(2)}</span>`;
+      return `<div class="fl-row">
+        <div class="fl-sel"><span class="code ${e.code || "R"}">${CODE[e.code] || "?"}</span>
+          <b>${e.number}. ${esc(e.selection || "")}</b>
+          <span class="fl-meta">${venue} · @${e.entry_price} · ${e.confirm || ""}✓ · +${e.edge_pct}%</span></div>
+        <div class="fl-right"><span class="fl-stake">$${(e.stake || 0).toFixed(2)}</span> ${st(e)} ${pnlCell}</div>
+      </div>`;
+    }).join("");
+    const roi = f.roi, prof = f.profit;
+    const bankline = `<div class="bankline">
+      $${f.current_bankroll} bank
+      ${roi != null ? ` · <span class="${sign(roi)}">ROI ${roi > 0 ? "+" : ""}${roi}%</span>` : ""}
+      ${prof != null && f.staked ? ` · <span class="${sign(prof)}">${prof >= 0 ? "+$" : "−$"}${Math.abs(prof).toFixed(0)}</span>` : ""}
+      ${f.clv_pct != null ? ` · <span class="${sign(f.clv_pct)}">CLV ${f.clv_pct > 0 ? "+" : ""}${f.clv_pct}%</span>` : ""}
+      · <span class="mut">${f.won || 0}W ${f.lost || 0}L</span>
+    </div>`;
+    el.innerHTML = bankline + (rows
+      ? `<div class="fl-list">${rows}</div>`
+      : `<div class="noscore">${ff === "LIVE" ? "no live selections — all settled" : "no settled selections yet"}</div>`);
+  }
+
+  // ---------- predicted firmers (heuristic, experimental) ----------
+  function renderFirm() {
+    const el = $("firm"); if (!el) return;
+    const list = state.firm || [];
+    const cnt = $("firm-count");
+    if (!list.length) {
+      el.innerHTML = `<div class="noscore">no strong firm-signals right now</div>`;
+      if (cnt) cnt.textContent = "";
+      return;
+    }
+    if (cnt) cnt.textContent = list.length;
+    const CODE = { R: "R", G: "G", H: "H" };
+    const tierCls = (t) => (t === "STRONG" ? "fp-strong" : t === "WARM" ? "fp-warm" : "fp-lean");
+    el.innerHTML = list.map((p) => {
+      const pct = Math.round((p.score || 0) * 100);
+      const fac = p.factors || {};
+      const price = p.corp_best ? `@${p.corp_best}` : "";
+      return `<div class="fp-row" data-key="${esc(p.race_key)}" title="market ${fac.market} · form ${fac.form} · tips ${fac.consensus} · mom ${fac.momentum}">
+        <span class="code ${p.code || "R"}">${CODE[p.code] || "?"}</span>
+        <div class="fp-main">
+          <div class="fp-top"><b>${p.number}. ${esc(p.runner || "")}</b>
+            <span class="fp-tier ${tierCls(p.tier)}">${p.tier}</span></div>
+          <div class="fp-meta">${esc(p.venue || "")} R${p.race_no} · ${ttg(p.start_time)} ${price}${p.confirm ? " · " + p.confirm + "✓" : ""}</div>
+        </div>
+        <div class="fp-score"><div class="fp-bar"><i style="width:${pct}%"></i></div><span>${pct}</span></div>
+      </div>`;
+    }).join("");
+    el.querySelectorAll(".fp-row").forEach((r) => r.addEventListener("click", () => select(r.dataset.key)));
   }
 
   // ---------- ticker tape (money in) ----------
@@ -148,7 +231,16 @@
     const el = $("board");
     const rows = state.board.filter((r) => state.codeFilter === "ALL" || r.code === state.codeFilter);
     $("board-count").textContent = rows.length || "";
-    if (!rows.length) { el.innerHTML = `<div class="brow"><span class="flatc mono">waiting…</span></div>`; return; }
+    if (!rows.length) {
+      const n = state.nextUp;
+      if (n && n.start_time) {
+        const at = new Date(n.start_time).toLocaleTimeString("en-GB", { hour: "2-digit", minute: "2-digit" });
+        el.innerHTML = `<div class="brow"><span class="flatc mono">quiet — next: ${esc(n.venue || "")} R${n.race_no} at ${at} (${ttg(n.start_time)}) · on board ~2h out</span></div>`;
+      } else {
+        el.innerHTML = `<div class="brow"><span class="flatc mono">waiting…</span></div>`;
+      }
+      return;
+    }
     el.innerHTML = rows.map((r) => {
       const p = r.pick;
       const soon = (new Date(r.start_time) - Date.now()) < 5 * 60000;
@@ -222,87 +314,14 @@
     renderBoard();
   }
 
-  // ---------- exotics & same-race-multi price generator (client-side, mirrors
-  // sportsdata-agents quant/exotics.py: Harville closed form for exotics,
-  // Plackett-Luce Monte Carlo for SRM; driven by the board's fair prices, so
-  // it uses the sportsdata racing engine's win probs when they're present) ----
-  const pricer = { bet: "exacta", picks: [], legs: [], box: false, result: null };
-  const BANDS = { win: 1, top2: 2, top3: 3, top4: 4 };
-  const EXOTIC_N = { exacta: 2, quinella: 2, trifecta: 3, first4: 4 };
-  function winProbs(runners) {
-    const p = {}; let tot = 0;
-    for (const r of runners) { if (r.fair_price && r.fair_price > 1) { p[r.number] = 1 / r.fair_price; tot += p[r.number]; } }
-    for (const k in p) p[k] /= tot || 1;
-    return p;
-  }
-  function orderedProb(probs, seq) { let rem = 1, pr = 1; for (const n of seq) { const q = probs[n]; if (!q || rem <= 0) return 0; pr *= q / rem; rem -= q; } return pr; }
-  function perms(arr, k) { if (k === 0) return [[]]; const out = []; arr.forEach((x, i) => { for (const rest of perms(arr.slice(0, i).concat(arr.slice(i + 1)), k - 1)) out.push([x, ...rest]); }); return out; }
-  function priceExotic(probs, bet, picks, box) {
-    const need = EXOTIC_N[bet];
-    if (picks.length < need) return { warning: `needs ${need} runners` };
-    let prob = 0, combos = 1;
-    if (bet === "quinella") { prob = orderedProb(probs, [picks[0], picks[1]]) + orderedProb(probs, [picks[1], picks[0]]); if (box) { const ps = perms(picks, 2); prob = ps.reduce((s, q) => s + orderedProb(probs, q), 0); combos = picks.length * (picks.length - 1) / 2; } }
-    else if (box) { const ps = perms(picks, need); prob = ps.reduce((s, q) => s + orderedProb(probs, q), 0); combos = ps.length; }
-    else prob = orderedProb(probs, picks.slice(0, need));
-    return prob > 0 ? { prob, fair: 1 / prob, combos } : { warning: "no chance / unpriced" };
-  }
-  function priceSRM(probs, legs, sims = 8000) {
-    if (legs.length < 2) return { warning: "2+ legs" };
-    if (legs.filter((l) => BANDS[l.position] === 1).length > 1) return { prob: 0, fair: null, warning: "two can't both win" };
-    const nums = Object.keys(probs).map(Number), depth = Math.max(...legs.map((l) => BANDS[l.position]));
-    let hits = 0;
-    for (let s = 0; s < sims; s++) {
-      const pool = nums.slice(), w = pool.map((n) => probs[n]), pos = {};
-      for (let d = 0; d < depth && pool.length; d++) {
-        let tot = 0; for (const x of w) tot += x; let x = Math.random() * tot, idx = 0;
-        for (; idx < w.length; idx++) { x -= w[idx]; if (x <= 0) break; }
-        idx = Math.min(idx, pool.length - 1); pos[pool[idx]] = d + 1; pool.splice(idx, 1); w.splice(idx, 1);
-      }
-      if (legs.every((l) => (pos[l.runner] || 99) <= BANDS[l.position])) hits++;
-    }
-    const prob = hits / sims;
-    return prob > 0 ? { prob, fair: 1 / prob, sims } : { warning: "no simulated combos landed" };
-  }
-  function pricePanel(runners) {
-    const isSrm = pricer.bet === "srm";
-    const opts = runners.map((r) => `<option value="${r.number}">${r.number} · ${esc(r.name)}</option>`).join("");
-    const chips = isSrm
-      ? pricer.legs.map((l, i) => `<span class="pxchip" data-rm="${i}">#${l.runner} ${l.position} ✕</span>`).join("")
-      : pricer.picks.map((n, i) => `<span class="pxchip" data-rm="${i}">${i ? "→ " : ""}#${n} ✕</span>`).join("");
-    const res = pricer.result;
-    let resHtml = '<span class="flatc">build a bet, then generate</span>';
-    if (res) {
-      if (res.warning) resHtml = `<span class="down">${esc(res.warning)}</span>`;
-      else resHtml = `<b class="up">$${res.fair.toFixed(2)}</b> fair · <span class="flatc">${(res.prob * 100).toFixed(res.prob < 0.01 ? 3 : 2)}%</span>${res.combos > 1 ? ` · ${res.combos} combos` : ""}${res.sims ? ` · ${res.sims} sims` : ""}`;
-    }
-    return `<div class="pricer">
-      <div class="pxhead">GENERATE PRICE <span class="sub">exotics &amp; same-race multi — off the board's fair prices</span></div>
-      <div class="pxrow">
-        ${["exacta", "quinella", "trifecta", "first4", "srm"].map((b) => `<button class="pxbet ${pricer.bet === b ? "on" : ""}" data-bet="${b}">${b.toUpperCase()}</button>`).join("")}
-        ${isSrm ? "" : `<label class="pxbox"><input type="checkbox" id="pxbox" ${pricer.box ? "checked" : ""}> box</label>`}
-      </div>
-      <div class="pxrow">
-        <select id="pxrunner">${opts}</select>
-        ${isSrm ? `<select id="pxpos"><option value="win">win</option><option value="top2">top-2</option><option value="top3" selected>top-3</option><option value="top4">top-4</option></select>` : ""}
-        <button class="pxadd" id="pxadd">+ add</button>
-        <button class="pxclear" id="pxclear">clear</button>
-      </div>
-      <div class="pxchips">${chips || '<span class="flatc">pick runners…</span>'}</div>
-      <div class="pxrow"><button class="pxgen" id="pxgen">⚡ Generate price</button><span class="pxresult">${resHtml}</span></div>
-    </div>`;
-  }
-  function computePrice() {
-    const d = state.details[state.selected];
-    if (!d) return;
-    const probs = winProbs(d.runners.filter((r) => !r.scratched));
-    pricer.result = pricer.bet === "srm" ? priceSRM(probs, pricer.legs) : priceExotic(probs, pricer.bet, pricer.picks, pricer.box);
-    renderDetail();
-  }
-
   function renderDetail() {
     const d = state.details[state.selected];
     const el = $("detail");
-    if (!d) { el.innerHTML = `<div class="empty"><div class="big">▟</div>NO DATA FOR THIS RACE</div>`; return; }
+    if (!d) {
+      const why = state.detailReason || "no data for this race yet";
+      el.innerHTML = `<div class="empty"><div class="big">▟</div>${esc(why.toUpperCase())}</div>`;
+      return;
+    }
     const ref = d.ref, p = d.pick;
     const runners = d.runners.filter((r) => !r.scratched);
     const maxShare = Math.max(0.001, ...runners.map((r) => r.tote_pool_share || 0));
@@ -330,7 +349,6 @@
         <div class="ghead"><span>#</span><span>RUNNER</span><span class="r">SHARE</span><span class="r">Δ IN</span><span class="r">FAIR</span><span class="r">BEST</span><span class="r">VAL</span><span class="r">BF</span><span class="r">WGT $</span><span class="r">BF IN*</span><span class="r">TREND</span></div>
         ${runners.map((r) => grow(r, maxShare, pickNum, tipped, ref.code, placing)).join("")}
       </div>
-      ${pricePanel(runners)}
       <div class="legend"><b class="up">✓ per market</b> shortening (tote · Betfair · Sportsbet · Pointsbet · Betr) · <b><span class="live-mark">⚡</span> live</b> = shortening now · <b>▲ money in</b> = pool share rising since open · FAIR = de-vigged Betfair·tote · <b style="color:var(--amber)">amber BEST</b> = value · <b>BF IN*</b> = est. Betfair $ since open</div>`;
 
     el.querySelectorAll("canvas.spark").forEach(drawSpark);
@@ -376,7 +394,7 @@
         <span class="nm">${tipped && tipped.has(r.number) ? '<span class="star">⭐</span>' : ""}${r.best_bet ? `<span class="bestbet" title="Sportsbet best bet — ${esc(r.best_bet)}">🎯</span>` : ""}${esc(r.name)} ${live ? '<span class="live-mark">⚡</span>' : r.direction === "firming" ? '<span class="up">▲</span>' : ""}${r.confirmed ? `<span class="conf" title="${r.confirm} markets agree">${ticks(r.confirm)}</span>` : ""}</span>
         <span class="r share">${pct(share)}<span class="bar ${r.direction === "drifting" ? "dn" : r.direction === "firming" ? "up" : ""}" style="width:${barW}%"></span></span>
         <span class="r delta ${dv > 0.5 ? "up" : "flatc"}">${dv != null && dv > 0.5 ? "+" + dv.toFixed(0) : "·"}</span>
-        <span class="r fair">${r.fair_price ? r.fair_price.toFixed(2) : "–"}${r.fair_source === "engine" ? '<span class="eng" title="sportsdata racing engine fair">E</span>' : ""}</span>
+        <span class="r fair">${r.fair_price ? r.fair_price.toFixed(2) : "–"}</span>
         <span class="r best ${r.value_pct != null && r.value_pct > 0 ? "value" : ""}">${r.corp_best ? r.corp_best.toFixed(2) : "–"}${r.corp_best_book ? ` <span class="bk">${BOOK[r.corp_best_book] || ""}</span>` : ""}</span>
         <span class="r val ${val > 0 ? "pos" : "neg"}">${val != null ? (val > 0 ? "+" : "") + val.toFixed(0) : "·"}</span>
         <span class="r bf">${r.bf_back ? r.bf_back.toFixed(1) : "–"}</span>
@@ -502,6 +520,25 @@
     document.querySelectorAll("#code-filters button").forEach((x) => x.classList.toggle("active", x === b));
     renderBoard();
   });
+  document.querySelectorAll(".ff-group button").forEach((b) => {
+    b.onclick = () => {
+      state.followFilter = b.dataset.ff;
+      document.querySelectorAll(".ff-group button").forEach((x) => x.classList.toggle("on", x === b));
+      renderFollows();
+    };
+  });
+  // Collapsible left panels: click a title to fold to header-only; remembered.
+  try {
+    JSON.parse(localStorage.getItem("mf-collapsed") || "[]").forEach((k) =>
+      document.querySelector(`.panel[data-panel="${k}"]`)?.classList.add("collapsed"));
+  } catch {}
+  document.querySelectorAll('.col.left .panel[data-panel] > header h2').forEach((h) => {
+    h.addEventListener("click", () => {
+      h.closest(".panel").classList.toggle("collapsed");
+      const collapsed = [...document.querySelectorAll(".panel.collapsed")].map((p) => p.dataset.panel);
+      localStorage.setItem("mf-collapsed", JSON.stringify(collapsed));
+    });
+  });
   const th = localStorage.getItem("mf-theme");
   if (th) document.documentElement.setAttribute("data-theme", th);
   $("theme").onclick = () => {
@@ -523,23 +560,6 @@
     });
     renderTop();
   }, 1000);
-
-  // price generator — one delegated listener on the persistent #detail node
-  $("detail").addEventListener("click", (e) => {
-    const bet = e.target.closest(".pxbet");
-    if (bet) { pricer.bet = bet.dataset.bet; pricer.picks = []; pricer.legs = []; pricer.result = null; return renderDetail(); }
-    if (e.target.closest("#pxadd")) {
-      const num = Number($("pxrunner").value);
-      if (pricer.bet === "srm") { if (!pricer.legs.some((l) => l.runner === num)) pricer.legs.push({ runner: num, position: $("pxpos").value }); }
-      else if (!pricer.picks.includes(num)) pricer.picks.push(num);
-      return renderDetail();
-    }
-    const rm = e.target.closest(".pxchip");
-    if (rm) { const i = Number(rm.dataset.rm); (pricer.bet === "srm" ? pricer.legs : pricer.picks).splice(i, 1); pricer.result = null; return renderDetail(); }
-    if (e.target.closest("#pxclear")) { pricer.picks = []; pricer.legs = []; pricer.result = null; return renderDetail(); }
-    if (e.target.closest("#pxgen")) return computePrice();
-  });
-  $("detail").addEventListener("change", (e) => { if (e.target.id === "pxbox") { pricer.box = e.target.checked; if (pricer.result) computePrice(); } });
 
   const api = qs.get("api") || cfg.apiBase;
   if (api) { cfg.apiBase = api; liveConnect(); }
