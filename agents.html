@@ -332,7 +332,7 @@ footer a { color:var(--dim); }
         <tr><td class="id">bet_notifier</td><td class="kindcol">Ledger</td><td><span class="tier fast">fast</span></td><td class="what">Formats a finding for delivery: selection, book, price, sizing, reasoning, sources.</td></tr>
         <tr><td class="id">market_steward</td><td class="kindcol">Ledger</td><td><span class="tier fast">fast</span></td><td class="what">Maintains the canonical market dictionary as data; safe aliases applied, ambiguous ones reported.</td></tr>
         <tr><td class="id">concierge</td><td class="kindcol">Ledger</td><td><span class="tier fast">fast</span></td><td class="what">Plain-language explainer — turns the team's findings into jargon-free answers.</td></tr>
-        <tr><td class="id">fpl_manager</td><td class="kindcol">Domain</td><td><span class="tier">balanced</span></td><td class="what">Fantasy Premier League: squad review, captaincy, transfers, chip timing. Advisory only — see below.</td></tr>
+        <tr><td class="id">fpl_manager</td><td class="kindcol">Domain</td><td><span class="tier">balanced</span></td><td class="what">Fantasy Premier League: squad review, captaincy, transfers, chip timing. Proposes changes; your policy decides.</td></tr>
         <tr><td class="id">espn_manager</td><td class="kindcol">Domain</td><td><span class="tier">balanced</span></td><td class="what">ESPN fantasy football, basketball, baseball and hockey: lineups, waivers, free agents. Proposes; your policy decides.</td></tr>
         <tr><td class="id">mfl_manager</td><td class="kindcol">Domain</td><td><span class="tier">balanced</span></td><td class="what">MyFantasyLeague football: lineups, free agents and blind-bid waivers. Proposes; your policy decides.</td></tr>
         <tr><td class="id">sleeper_manager</td><td class="kindcol">Domain</td><td><span class="tier">balanced</span></td><td class="what">Sleeper leagues: lineup, waiver and trade advice from full league visibility. Advisory — Sleeper has no public write API.</td></tr>
@@ -344,10 +344,24 @@ footer a { color:var(--dim); }
     </table>
   </div>
 
-  <div class="note"><b>The advisory invariant.</b> No product agent places a bet or moves money.
-  Sizing tools return a <i>fraction</i> — never a stake — and money-verb tool names are denied by
-  construction, at spec-validation time. A spec that names one simply fails to load. Everything here
-  is information only, not betting or financial advice, and it's 18+.</div>
+  <div class="note"><b>Placing bets: what changed, and what didn't.</b> Until 27 August 2026 no
+  agent could place a bet, because money-verb tool names were banned outright. That ban is gone.
+  The data plane now has placement tools for four Australian books — <b>Sportsbet, TAB,
+  Ladbrokes/Neds and Unibet</b> — so an agent <i>can</i> stake real money, and saying otherwise
+  would be untrue.<br><br>
+  What replaced the ban is a policy the code enforces before a request is ever built, rather than a
+  prompt a model can talk itself out of. It <b>defaults to <code style="font-family:var(--mono);font-size:12.5px">paper</code></b>:
+  the whole pipeline runs, every decision is recorded, and nothing reaches a bookmaker. Moving off
+  paper is per-book and deliberate — <code style="font-family:var(--mono);font-size:12.5px">ask</code>
+  routes to you and waits, <code style="font-family:var(--mono);font-size:12.5px">auto</code> places
+  inside caps you set, <code style="font-family:var(--mono);font-size:12.5px">never</code> refuses.
+  A minimum edge, a per-bet ceiling and a daily cap all apply before anything is staked, and an
+  approval expires in minutes because a price that has moved is not the price you agreed to.<br><br>
+  <b>Only Sportsbet and TAB have been driven end to end against a real account.</b> Unibet and
+  Ladbrokes/Neds have their request shape captured from browser placements, which proves the request
+  and nothing about the stored credential, so unattended betting on those two is off by default.
+  Everything here is information, not betting or financial advice; you are responsible for what your
+  policy authorises, and it's 18+.</div>
 
   <h4 style="margin-top:34px">Ops plane — maintains the platform itself</h4>
   <div class="tablewrap">
@@ -372,11 +386,15 @@ footer a { color:var(--dim); }
 
   <div class="example">
     <div class="exhead">
-      <span class="badge">In development · v0.1.0 · advisory only</span>
+      <span class="badge">v0.2.0 · proposes, never acts unilaterally</span>
       <h3>fpl_manager</h3>
       <p>Reads a real Fantasy Premier League squad and says what it would do — starting XI and bench
-      order, captain and vice, any transfer worth making, chip timing — and why. It takes no actions.
-      FPL's write endpoints exist and their payloads are known; they are deliberately not wired in.</p>
+      order, captain and vice, any transfer worth making, chip timing — and why. It has since grown
+      <code style="font-family:var(--mono);font-size:12.5px">fpl_propose_lineup</code> and
+      <code style="font-family:var(--mono);font-size:12.5px">fpl_propose_transfer</code>, so it now
+      writes a <i>proposal</i> rather than a paragraph. It still cannot act on one by itself: the
+      owner's policy decides whether a proposal is executed, and the transactions capability stays
+      hard-denied in the spec.</p>
     </div>
     <div class="exgrid">
       <div class="expane">
@@ -386,7 +404,7 @@ footer a { color:var(--dim); }
 <span class="k">agent</span>:
   <span class="k">id</span>: <span class="v">fpl_manager</span>
   <span class="k">display_name</span>: <span class="v">"FPL Manager"</span>
-  <span class="k">version</span>: <span class="v">0.1.0</span>
+  <span class="k">version</span>: <span class="v">0.2.0</span>
   <span class="k">model_tier</span>: <span class="v">balanced</span>
   <span class="k">system_prompt</span>: |
     You advise on a Fantasy Premier
@@ -396,7 +414,9 @@ footer a { color:var(--dim); }
     <span class="c"># groups, not capabilities — see right</span>
     <span class="k">mcp_groups</span>: [<span class="v">fpl.players</span>, <span class="v">fpl.reference</span>,
                  <span class="v">fpl.fixtures</span>, <span class="v">fpl.managers</span>]
-    <span class="k">native</span>: [<span class="v">run_python</span>]
+    <span class="k">native</span>: [<span class="v">run_python</span>,
+              <span class="v">fpl_propose_lineup</span>,
+              <span class="v">fpl_propose_transfer</span>]
   <span class="k">forbidden_capabilities</span>: [<span class="v">sport.transactions</span>]
   <span class="k">sandbox</span>: <span class="v">ephemeral</span>
   <span class="k">context</span>:
@@ -425,10 +445,11 @@ footer a { color:var(--dim); }
           rise when you sell); prices are tenths of a million; before the first deadline transfers
           are unlimited so the 4-point hit doesn't apply; a chip already played is gone; form and
           ownership come back as strings and compare wrong until converted.</li>
-          <li><b>Advisory is enforced, not promised</b>
+          <li><b>The limit is enforced, not promised</b>
           <code style="font-family:var(--mono);font-size:12px">forbidden_capabilities</code> hard-denies
-          the transactions surface, so the agent cannot acquire write access by accident later.
-          Actually managing a squad is Phase 1 — behind a policy engine and an approval step.</li>
+          the transactions surface, so the agent cannot acquire write access by accident. What it gained
+          instead is the ability to <i>propose</i> — the policy engine and the approval step decide
+          whether a proposal ever becomes a change, and that gate is code, not prompt wording.</li>
           <li><b>Separate from fantasy_advisor on purpose</b>
           That one is DFS-shaped: salary caps, contest rules, cash versus GPP. Season-long FPL is a
           different game, and merging the prompts would make both vaguer.</li>
@@ -478,14 +499,15 @@ footer a { color:var(--dim); }
       <strong>No transfer worth making</strong>; hold the free one. Two flags: Gvardiol is a
       <strong>75% doubt</strong> (news 18:20), and your two Arsenal players face each other in GW17.</p>
       <p class="smeta">5 tool calls · $0.11 of a $0.40 ceiling · verified ✓ ·
-        <span style="color:var(--warn)">advisory only — this agent takes no actions</span></p>
+        <span style="color:var(--warn)">proposal recorded — nothing changes until it is approved</span></p>
     </div>
   </div>
 
-  <div class="note" style="margin-top:18px"><b>Phase 0 exists to answer one question.</b> Are the
-  agent's decisions actually better than the owner's? That is cheaper and safer to answer with advice
-  than with execution. If the recommendations don't beat the human, automating them would only be
-  automating worse decisions faster — so the write layer stays unbuilt until the advice earns it.</div>
+  <div class="note" style="margin-top:18px"><b>It shipped advisory-first on purpose.</b> The
+  question worth answering before any write layer existed was whether the agent's decisions actually
+  beat the owner's — cheaper and safer to test with advice than with execution, because automating
+  worse decisions faster is the one outcome with no upside. The proposal tools arrived only after
+  that, and even now a proposal is a suggestion until a human or an explicit policy says otherwise.</div>
 
   <h2>Anatomy of a spec</h2>
   <p class="lede">Every agent in the roster — and every one you build — is this same YAML document.
@@ -551,8 +573,9 @@ footer a { color:var(--dim); }
       <div class="pa"><code>generalist</code> solves it now; <code>agent_builder</code> turns it into
       a permanent agent if it's going to recur.</div></div>
     <div class="prow"><div class="pq">"I want it to place the bet too."</div>
-      <div class="pa">No agent does that, by construction — not a setting, not a flag. Money-verb
-      tools are denied at spec-validation time.</div></div>
+      <div class="pa">It can, at Sportsbet, TAB, Ladbrokes/Neds and Unibet — and it is exactly a
+      setting. Everything starts on <code>paper</code> and stakes nothing; you move a book to
+      <code>ask</code> or <code>auto</code> yourself, under caps the code enforces.</div></div>
   </div>
 
   <h2>Build your own</h2>
