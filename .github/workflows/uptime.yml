@@ -1,0 +1,50 @@
+# External uptime watch for the live boards.
+#
+# Everything else that monitors these runs ON the homeserver — which means a
+# failure between Cloudflare's edge and the tunnel is invisible: the box reads
+# healthy while the public URLs are dark. This is the one probe with an
+# outside vantage point, and it costs nothing: public-repo Actions minutes are
+# free, and GitHub emails the repo owner when a run fails.
+#
+# Each URL gets three attempts 30s apart before it counts as down, so a
+# single edge blip does not page anyone. The homeserver's own Command Centre
+# covers everything below the edge; this only answers "can the internet see
+# the boards right now."
+
+name: uptime
+
+on:
+  schedule:
+    # Every 15 minutes. GitHub delays scheduled runs under load; that jitter
+    # is fine for a check whose job is catching sustained outages.
+    - cron: "*/15 * * * *"
+  workflow_dispatch: {}
+
+permissions: {}
+
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: live boards answer from the internet
+        run: |
+          set -u
+          fail=0
+          for url in https://live.sportsdata-ai.com/api/health \
+                     https://sportslive.sportsdata-ai.com/api/health; do
+            ok=""
+            for attempt in 1 2 3; do
+              if curl -sf --max-time 20 "$url" >/dev/null; then
+                ok=1; break
+              fi
+              [ "$attempt" -lt 3 ] && sleep 30
+            done
+            if [ -n "$ok" ]; then
+              echo "UP   $url"
+            else
+              echo "DOWN $url — failed 3 attempts over 60s"
+              fail=1
+            fi
+          done
+          exit $fail
