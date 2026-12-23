@@ -129,9 +129,19 @@ table.ladder{width:100%;border-collapse:collapse;margin:2px 0}
 }
 .sitelinks a.back:hover { border-color: var(--ink2); background: var(--panel); }
 @media (max-width: 760px) { .sitelinks a.opt { display: none; } }
+@media (max-width: 1240px) {
+  .topbar { flex-wrap: wrap; height: auto; min-height: 42px; padding: 8px 12px; gap: 8px 10px; }
+  .sitelinks { flex-wrap: wrap; }
+  .brand .term { display: none; }
+}
 }
 .sitelinks a.back:hover { border-color: var(--ink2); background: var(--panel); }
 @media (max-width: 760px) { .sitelinks a.opt { display: none; } }
+@media (max-width: 1240px) {
+  .topbar { flex-wrap: wrap; height: auto; min-height: 42px; padding: 8px 12px; gap: 8px 10px; }
+  .sitelinks { flex-wrap: wrap; }
+  .brand .term { display: none; }
+}
 
 /* Static, crawlable explainer under the terminal. The board itself is rendered by JS,
    so to a crawler the page was a ~600-character shell with no <h1> — which is why it

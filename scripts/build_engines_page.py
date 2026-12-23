@@ -246,7 +246,6 @@ footer a {{ color:var(--dim); }}
       <a href="/#feeds">Tools</a>
       <a href="/board/">Racing board</a>
       <a href="/sports/">Sports board</a>
-      <a href="https://danieltomaro.com" target="_blank" rel="noopener noreferrer">Daniel Tomaro</a>
       <a href="/">← back to sportsdata</a>
     </div>
   </nav>
