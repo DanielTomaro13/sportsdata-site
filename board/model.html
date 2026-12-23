@@ -26,12 +26,17 @@
     .prose .mut { color: var(--muted); }
     .up { color: var(--up); } .down { color: var(--down); } .mut { color: var(--muted); }
     a.icon-btn { text-decoration: none; display: inline-flex; align-items: center; white-space: nowrap; width: auto; padding: 4px 10px; font-family: var(--mono); font-size: 10px; letter-spacing: .5px; }
+    @media (max-width: 560px) {
+      .topbar { flex-wrap: wrap; height: auto; min-height: 42px; padding: 8px 10px; gap: 8px; }
+      .brand .term { display: none; }
+    }
   </style>
 </head>
 <body>
   <div class="topbar">
     <div class="brand"><span class="logo">▟</span> RACING<span class="accent">BOARD</span><span class="term">DATA &amp; MODEL</span></div>
     <div class="spacer"></div>
+    <a href="https://danieltomaro.com" class="icon-btn" target="_blank" rel="noopener noreferrer" title="Daniel Tomaro">DANIEL TOMARO</a>
     <a href="index.html" class="icon-btn" title="Back to the terminal">← TERMINAL</a>
   </div>
 

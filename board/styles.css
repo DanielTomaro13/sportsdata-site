@@ -60,6 +60,13 @@ body {
   display: flex; align-items: center; gap: 18px; height: 42px; padding: 0 16px;
   background: linear-gradient(180deg, #0d0d11, var(--bg));
   border-bottom: 1px solid var(--line2); position: sticky; top: 0; z-index: 40;
+  min-width: 0;
+}
+/* The portfolio link is one more sitelink button. Tighten the bar before it
+   forces a horizontal scrollbar on a typical laptop viewport. */
+@media (max-width: 1400px) {
+  .topbar { gap: 10px; padding: 0 12px; }
+  .sitelinks { gap: 6px; margin-left: 8px; }
 }
 .brand { display: flex; align-items: center; gap: 8px; font-weight: 800; font-size: 15px; letter-spacing: .5px; }
 .brand .logo { color: var(--amber); font-size: 16px; }
@@ -370,7 +377,14 @@ footer { text-align: center; color: var(--muted); font-size: 9px; font-family: v
 footer a { color: var(--muted); }
 
 .sitelinks{display:inline-flex;gap:10px;margin-left:14px;align-items:center}
-.sitelinks a{font-family:var(--mono);font-size:10px;letter-spacing:.08em;color:var(--ink2);text-decoration:none;padding:3px 8px;border:1px solid var(--line2);border-radius:3px}
+.sitelinks a{font-family:var(--mono);font-size:10px;letter-spacing:.08em;color:var(--ink2);text-decoration:none;padding:3px 8px;border:1px solid var(--line2);border-radius:3px;white-space:nowrap}
 .sitelinks a:hover{color:var(--ink);border-color:var(--blue)}
 .sitelinks a.back{color:var(--blue)}
 @media(max-width:900px){.sitelinks a.opt{display:none}}
+/* Keep the portfolio link and the way back on screen: wrap the terminal chrome
+   instead of pushing the page wider than the phone. */
+@media (max-width: 1240px) {
+  .topbar { flex-wrap: wrap; height: auto; min-height: 42px; padding: 8px 12px; gap: 8px 10px; }
+  .sitelinks { flex-wrap: wrap; margin-left: 0; }
+  .brand .term { display: none; }
+}
