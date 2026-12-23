@@ -208,7 +208,7 @@
     flex-wrap: wrap; max-width: 1060px; margin: 0 auto; padding: 16px 24px; }
   .wordmark { text-decoration: none; color: var(--ink); }
   .navlinks { display: flex; gap: 8px 18px; flex-wrap: wrap; }
-  .navlinks a { color: var(--dim); text-decoration: none; font-size: 14px; transition: color .2s; }
+  .navlinks a { color: var(--dim); text-decoration: none; font-size: 14px; transition: color .2s; white-space: nowrap; }
   .navlinks a:hover, .navlinks a:focus-visible { color: var(--ink); }
   /* Pinned on a phone too, so it stays one row: the links scroll sideways instead of
      wrapping onto three lines and swallowing a third of the screen. */
@@ -495,6 +495,7 @@
       <a href="/about.html">How it works</a>
       <a href="#get">Get it</a>
       <a href="search.html">Search</a>
+      <a href="https://danieltomaro.com" target="_blank" rel="noopener noreferrer">Daniel Tomaro</a>
     </div>
     <div class="chip">Free &amp; <b>open source</b></div>
   </nav>
