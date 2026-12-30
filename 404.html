@@ -2,120 +2,61 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Page not found (404) — sportsdata</title>
-<meta name="description" content="That page doesn't exist. Search the sportsdata tool catalogue or head back to the homepage.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Page not found | sportsdata</title>
+<meta name="description" content="That page doesn't exist. Search the sportsdata tools or go back to the home page.">
 <meta name="robots" content="noindex, follow">
-<meta name="theme-color" content="#05080f">
+<!-- shell:head -->
+<meta name="theme-color" content="#006a70">
 <link rel="icon" href="/assets/icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
 <link rel="manifest" href="/site.webmanifest">
-<link rel="stylesheet" href="/assets/nav.css">
-<style>
-  :root{--bg:#05080f;--ink:#eef2ff;--dim:#8e97b3;--faint:#62748f;--acc1:#6e8bff;--acc2:#3dd6f5;
-    --acc3:#7cf5c8;--card:rgba(255,255,255,.035);--border:rgba(255,255,255,.1);
-    --mono:ui-monospace,"SF Mono",Menlo,Consolas,monospace}
-  *{box-sizing:border-box;margin:0;padding:0}
-  body{background:var(--bg);color:var(--ink);min-height:100vh;
-    font:16px/1.65 -apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Roboto,sans-serif;
-    -webkit-font-smoothing:antialiased;display:flex;flex-direction:column}
-  .grid-bg{position:fixed;inset:0;z-index:-1;pointer-events:none;
-    background-image:linear-gradient(rgba(255,255,255,.025) 1px,transparent 1px),
-      linear-gradient(90deg,rgba(255,255,255,.025) 1px,transparent 1px);
-    background-size:56px 56px;
-    mask-image:radial-gradient(ellipse 90% 60% at 50% 0%,black 35%,transparent 75%);
-    -webkit-mask-image:radial-gradient(ellipse 90% 60% at 50% 0%,black 35%,transparent 75%)}
-  .orb{position:fixed;border-radius:50%;filter:blur(120px);opacity:.3;z-index:-2}
-  .orb.a{width:520px;height:520px;background:#2741b8;top:-180px;left:-120px}
-  .orb.b{width:420px;height:420px;background:#0c5a6e;bottom:-160px;right:-140px}
-  .wrap{flex:1;max-width:640px;margin:0 auto;padding:40px 24px 64px;display:flex;
-    flex-direction:column;justify-content:center;text-align:center}
-  .wordmark{font-weight:800;font-size:19px;letter-spacing:-.3px;text-decoration:none;color:var(--ink);
-    display:inline-block;margin-bottom:48px}
-  .wordmark span{background:linear-gradient(90deg,var(--acc1),var(--acc2));
-    -webkit-background-clip:text;background-clip:text;color:transparent}
-  .code{font-family:var(--mono);font-size:15px;letter-spacing:4px;color:var(--acc2);
-    text-transform:uppercase;margin-bottom:14px}
-  h1{font-size:clamp(32px,7vw,50px);line-height:1.1;letter-spacing:-1.5px;font-weight:800}
-  h1 .grad{background:linear-gradient(90deg,var(--acc1),var(--acc2) 50%,var(--acc3));
-    -webkit-background-clip:text;background-clip:text;color:transparent}
-  .sub{color:var(--dim);margin:20px auto 0;max-width:460px}
-  form{display:flex;gap:10px;margin:34px 0 0}
-  input[type=search]{flex:1;min-width:0;padding:13px 16px;border-radius:12px;font-size:15px;
-    border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.05);color:var(--ink);outline:none}
-  input[type=search]:focus{border-color:var(--acc2)}
-  input[type=search]::placeholder{color:var(--faint)}
-  button{padding:13px 22px;border:0;border-radius:12px;font-weight:650;font-size:15px;cursor:pointer;
-    color:#06101f;background:linear-gradient(90deg,var(--acc2),var(--acc3))}
-  .links{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:30px}
-  .links a{font-size:13.5px;color:var(--dim);text-decoration:none;border:1px solid var(--border);
-    background:var(--card);border-radius:999px;padding:8px 16px;transition:color .2s,border-color .2s}
-  .links a:hover{color:var(--ink);border-color:rgba(255,255,255,.25)}
-  .path{font-family:var(--mono);font-size:12.5px;color:var(--faint);margin-top:34px;word-break:break-all}
-  footer{border-top:1px solid var(--border);padding:20px 24px;text-align:center;
-    color:var(--faint);font-size:12.5px}
-  footer a{color:var(--dim);text-decoration:none}
-  :focus-visible{outline:2px solid var(--acc2);outline-offset:3px;border-radius:4px}
-</style>
+<link rel="preload" href="/assets/inter-tight.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/site.css">
+<script src="/assets/site.js" defer></script><!-- /shell:head -->
 </head>
 <body>
-<div class="orb a"></div><div class="orb b"></div><div class="grid-bg"></div>
-
-<div class="navbar">
-<nav class="sitenav" aria-label="Primary">
-  <a class="wordmark" href="/">sports<span>data</span></a>
-  <div class="sitenav-links">
-    <a href="/">Home</a>
+<!-- shell:top -->
+<a class="skip" href="#main-content">Skip to content</a>
+<header class="top"><div class="wrap">
+  <a class="home" href="/">sportsdata</a>
+  <button type="button" popovertarget="menu">Menu</button>
+  <nav id="menu" popover aria-label="Main">
     <a href="/#feeds">Tools</a>
     <a href="/agents.html">Agents</a>
     <a href="/board/">Racing board</a>
     <a href="/sports/">Sports board</a>
-    <a href="/about.html">About</a>
+    <a href="/about.html">How it works</a>
     <a href="/search.html">Search</a>
-    <a href="https://danieltomaro.com" target="_blank" rel="noopener noreferrer">Daniel Tomaro</a>
-  </div>
-</nav>
+    <a href="https://marketmover.net/?utm_source=sportsdata&amp;utm_medium=nav&amp;utm_campaign=crosspromo" target="_blank" rel="noopener">MarketMover</a>
+    <a href="https://danieltomaro.com" target="_blank" rel="noopener">Daniel Tomaro</a>
+  </nav>
+</div></header><!-- /shell:top -->
+<main id="main-content">
+<div class="wrap lede short">
+  <h1>No page here</h1>
+  <p class="big">The link may be old, or the page has moved. <span id="path"></span></p>
+  <form class="ask wide" action="/search.html" method="get" role="search">
+    <input type="search" id="q" name="q" aria-label="Search sportsdata" placeholder="Search tools and pages" autocomplete="off">
+    <button>Search</button>
+  </form>
+  <div class="row"><a class="btn" href="/">Home</a><a class="btn line" href="/#feeds">Browse the tools</a><a class="btn line" href="/#get">Get it</a><a class="btn line" href="/sitemap.html">All pages</a></div>
 </div>
-
-<div class="wrap">
-  <div>
-    <div class="code">Error 404</div>
-    <h1>That page <span class="grad">isn't in the feed.</span></h1>
-    <p class="sub">The link may be out of date, or the page may have moved. Search the
-    catalogue of 841 tools, or pick up one of the trails below.</p>
-
-    <form action="/search.html" method="get" role="search">
-      <label for="q" class="sr-only" style="position:absolute;left:-9999px">Search sportsdata</label>
-      <input type="search" id="q" name="q" placeholder="Search tools, providers, pages…" autocomplete="off" autofocus>
-      <button type="submit">Search</button>
-    </form>
-
-    <div class="links">
-      <a href="/">Home</a>
-      <a href="/#feeds">Browse every tool</a>
-      <a href="/#get">Download</a>
-      <a href="/agents.html">Agent types</a>
-      <a href="/board/">Racing board</a>
-      <a href="/sports/">Sports board</a>
-      <a href="/sitemap.html">Sitemap</a>
-    </div>
-
-    <div class="path" id="path"></div>
-  </div>
-</div>
-
-<footer>
-  © 2026 sportsdata · Free &amp; open source (MIT) · Informational only, not betting or financial advice · 18+ ·
-  <a href="/terms.html">Terms</a> · <a href="/privacy.html">Privacy</a> · <a href="https://ko-fi.com/danieltomaro" target="_blank" rel="noopener">Support on Ko-fi</a>
-</footer>
-
+</main>
 <script>
-  document.getElementById("path").textContent = "requested: " + location.pathname + location.search;
+document.getElementById("path").textContent = "You asked for " + location.pathname + ".";
 </script>
-<!-- Cloudflare Web Analytics. The token is a PUBLIC site identifier, not a
-     secret — it ships in the HTML of every page by design. Privacy-preserving: no
-     cookies, no fingerprinting, no cross-site tracking, which is why privacy.html
-     does not need a cookie banner. -->
-<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "5740db870bb34d4b844d2a9d8cce3455"}'></script>
+<!-- shell:foot -->
+<footer class="wrap foot"><div>
+  <ul><li><a href="/#feeds">Tools</a></li><li><a href="/agents.html">Agents</a></li><li><a href="/board/">Racing board</a></li><li><a href="/sports/">Sports board</a></li><li><a href="/about.html">How it works</a></li><li><a href="/engines.html">Pricing engines</a></li></ul>
+  <ul><li><a href="/#get">Get it</a></li><li><a href="https://github.com/DanielTomaro13/sportsdata-mcp" target="_blank" rel="noopener">Server source</a></li><li><a href="https://github.com/DanielTomaro13/sportsdata-agents" target="_blank" rel="noopener">Agents source</a></li><li><a href="https://ko-fi.com/danieltomaro" target="_blank" rel="noopener">Support on Ko-fi</a></li><li><a href="mailto:danieltomaro@icloud.com">Contact</a></li><li><a href="https://danieltomaro.com" target="_blank" rel="noopener">Daniel Tomaro</a></li></ul>
+  <ul><li><a href="/search.html">Search</a></li><li><a href="/sitemap.html">Sitemap</a></li><li><a href="/terms.html">Terms</a></li><li><a href="/privacy.html">Privacy</a></li><li><a href="/accessibility.html">Accessibility</a></li><li><a href="https://marketmover.net/?utm_source=sportsdata&amp;utm_medium=footer_404&amp;utm_campaign=crosspromo" target="_blank" rel="noopener">MarketMover</a></li></ul>
+  <p class="games">Free games from the same maker<br><a href="https://afl23-0.com" target="_blank" rel="noopener">AFL 23-0</a> <a href="https://nrl24-0.com" target="_blank" rel="noopener">NRL 24-0</a> <a href="https://nba82-0.com" target="_blank" rel="noopener">NBA 82-0</a> <a href="https://nbl33-0.com" target="_blank" rel="noopener">NBL 33-0</a> <a href="https://mlb162-0.com" target="_blank" rel="noopener">MLB 162-0</a> <a href="https://footballinvincibles.com" target="_blank" rel="noopener">Invincibles</a> <a href="https://f1slam.com" target="_blank" rel="noopener">F1 Slam</a> <a href="https://grandtennisslam.com" target="_blank" rel="noopener">Tennis Slam</a></p>
+</div>
+<p class="legal">18+. Gamble responsibly. <a href="https://www.gamblinghelponline.org.au" target="_blank" rel="noopener">Gambling Help Online</a> <a href="tel:1800858858">1800 858 858</a>. Information only, not betting or financial advice. Free and open source under the MIT licence. © 2026 sportsdata.</p>
+</footer>
+<!-- Cloudflare Web Analytics. The token is a public site identifier, not a secret. It sets no
+     cookies and does not track across sites, which is why there is no cookie banner. -->
+<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "5740db870bb34d4b844d2a9d8cce3455"}'></script><!-- /shell:foot -->
 </body>
 </html>

@@ -2,277 +2,114 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Search — sportsdata</title>
-<meta name="description" content="Search the sportsdata site and the full catalogue of MCP tools across 60+ sports data and betting odds providers.">
-<meta name="robots" content="noindex, follow">
-<meta name="theme-color" content="#05080f">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Search | sportsdata</title>
+<meta name="description" content="Search every page on sportsdata and the full list of tools from more than 80 sports data and odds providers.">
 <link rel="canonical" href="https://sportsdata-ai.com/search.html">
+<meta name="robots" content="noindex, follow">
+<!-- shell:head -->
+<meta name="theme-color" content="#006a70">
 <link rel="icon" href="/assets/icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
 <link rel="manifest" href="/site.webmanifest">
-<link rel="stylesheet" href="/assets/nav.css">
-<style>
-  :root{--bg:#05080f;--ink:#eef2ff;--dim:#8e97b3;--faint:#62748f;--acc1:#6e8bff;--acc2:#3dd6f5;
-    --acc3:#7cf5c8;--warn:#fbbf24;--card:rgba(255,255,255,.035);--border:rgba(255,255,255,.1);
-    --mono:ui-monospace,"SF Mono",Menlo,Consolas,monospace}
-  *{box-sizing:border-box;margin:0;padding:0}
-  body{background:var(--bg);color:var(--ink);min-height:100vh;
-    font:16px/1.65 -apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Roboto,sans-serif;
-    -webkit-font-smoothing:antialiased;display:flex;flex-direction:column}
-  .grid-bg{position:fixed;inset:0;z-index:-1;pointer-events:none;
-    background-image:linear-gradient(rgba(255,255,255,.025) 1px,transparent 1px),
-      linear-gradient(90deg,rgba(255,255,255,.025) 1px,transparent 1px);
-    background-size:56px 56px;
-    mask-image:radial-gradient(ellipse 90% 60% at 50% 0%,black 35%,transparent 75%);
-    -webkit-mask-image:radial-gradient(ellipse 90% 60% at 50% 0%,black 35%,transparent 75%)}
-  main{flex:1;width:100%;max-width:860px;margin:0 auto;padding:28px 24px 72px}
-  nav.top{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:34px}
-  .wordmark{font-weight:800;font-size:19px;letter-spacing:-.3px;text-decoration:none;color:var(--ink)}
-  .wordmark span{background:linear-gradient(90deg,var(--acc1),var(--acc2));
-    -webkit-background-clip:text;background-clip:text;color:transparent}
-  nav.top .home{color:var(--dim);text-decoration:none;font-size:14px}
-  nav.top .home:hover{color:var(--ink)}
-  .crumbs{font-size:13px;color:var(--faint);margin-bottom:16px}
-  .crumbs a{color:var(--dim);text-decoration:none}
-  .crumbs a:hover{color:var(--ink)}
-  h1{font-size:30px;letter-spacing:-.8px;margin-bottom:6px}
-  .lede{color:var(--dim);font-size:14.5px;margin-bottom:22px}
-  form{display:flex;gap:10px;margin-bottom:10px}
-  input[type=search]{flex:1;min-width:0;padding:13px 16px;border-radius:12px;font-size:15px;
-    border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.05);color:var(--ink);outline:none}
-  input[type=search]:focus{border-color:var(--acc2)}
-  input[type=search]::placeholder{color:var(--faint)}
-  button{padding:13px 22px;border:0;border-radius:12px;font-weight:650;font-size:15px;cursor:pointer;
-    color:#06101f;background:linear-gradient(90deg,var(--acc2),var(--acc3))}
-  .count{color:var(--faint);font-size:13px;margin:14px 0 6px}
-  h2.grp{font-size:12px;text-transform:uppercase;letter-spacing:1.4px;color:var(--faint);
-    margin:28px 0 4px;font-weight:600}
-  .res{display:block;text-decoration:none;border-top:1px solid var(--border);padding:15px 2px}
-  .res:hover{background:rgba(255,255,255,.03)}
-  .res .t{font-size:16px;color:var(--acc2);margin-bottom:2px}
-  .res .u{font-family:var(--mono);font-size:11.5px;color:var(--faint);margin-bottom:5px}
-  .res .d{font-size:13.5px;color:var(--dim);line-height:1.55}
-  .res .tag{display:inline-block;font-size:10.5px;border:1px solid var(--border);border-radius:999px;
-    padding:1px 9px;color:var(--faint);margin-left:7px;vertical-align:middle}
-  .res .tag.gambling{color:var(--warn);border-color:rgba(251,191,36,.35)}
-  .res mark{background:rgba(61,214,245,.22);color:var(--ink);border-radius:3px;padding:0 2px}
-  .toolname{font-family:var(--mono);font-size:13.5px;color:var(--acc3)}
-  .empty{border:1px solid var(--border);background:var(--card);border-radius:14px;
-    padding:28px;text-align:center;color:var(--dim);font-size:14.5px;margin-top:24px}
-  .empty a{color:var(--acc2)}
-  .more{margin-top:16px;font-size:13px;color:var(--faint)}
-  .sugg{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
-  .sugg a{font-size:13px;color:var(--dim);text-decoration:none;border:1px solid var(--border);
-    background:var(--card);border-radius:999px;padding:6px 14px}
-  .sugg a:hover{color:var(--ink);border-color:rgba(255,255,255,.25)}
-  footer{border-top:1px solid var(--border);padding:20px 24px;text-align:center;
-    color:var(--faint);font-size:12.5px}
-  footer a{color:var(--dim);text-decoration:none}
-  :focus-visible{outline:2px solid var(--acc2);outline-offset:3px;border-radius:4px}
-</style>
+<link rel="preload" href="/assets/inter-tight.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/site.css">
+<script src="/assets/site.js" defer></script><!-- /shell:head -->
 </head>
 <body>
-<div class="grid-bg"></div>
-<div class="navbar">
-<nav class="sitenav" aria-label="Primary">
-  <a class="wordmark" href="/">sports<span>data</span></a>
-  <div class="sitenav-links">
-    <a href="/">Home</a>
+<!-- shell:top -->
+<a class="skip" href="#main-content">Skip to content</a>
+<header class="top"><div class="wrap">
+  <a class="home" href="/">sportsdata</a>
+  <button type="button" popovertarget="menu">Menu</button>
+  <nav id="menu" popover aria-label="Main">
     <a href="/#feeds">Tools</a>
     <a href="/agents.html">Agents</a>
     <a href="/board/">Racing board</a>
     <a href="/sports/">Sports board</a>
-    <a href="/about.html">About</a>
+    <a href="/about.html">How it works</a>
     <a href="/search.html" aria-current="page">Search</a>
-    <a href="https://danieltomaro.com" target="_blank" rel="noopener noreferrer">Daniel Tomaro</a>
-  </div>
-</nav>
-</div>
-<main>
-
-  <div class="crumbs"><a href="/">Home</a> › <span>Search</span></div>
+    <a href="https://marketmover.net/?utm_source=sportsdata&amp;utm_medium=nav&amp;utm_campaign=crosspromo" target="_blank" rel="noopener">MarketMover</a>
+    <a href="https://danieltomaro.com" target="_blank" rel="noopener">Daniel Tomaro</a>
+  </nav>
+</div></header><!-- /shell:top -->
+<main id="main-content">
+<div class="wrap lede searchpage">
   <h1>Search</h1>
-  <p class="lede">Looks across every page on this site and the full MCP tool catalogue —
-  64 providers, 841 tools.</p>
-
-  <form action="/search.html" method="get" role="search">
-    <label for="q" style="position:absolute;left:-9999px">Search query</label>
-    <input type="search" id="q" name="q" placeholder="e.g. afl ladder, betfair, racing odds…" autocomplete="off">
-    <button type="submit">Search</button>
+  <form class="ask wide" action="/search.html" method="get" role="search">
+    <input type="search" id="q" name="q" aria-label="Search pages and tools" placeholder="A sport, a bookmaker or a stat" autocomplete="off">
+    <button>Search</button>
   </form>
-
-  <div class="count" id="count"></div>
+  <div class="row" id="sugg"><a class="tab" href="/search.html?q=afl">AFL</a><a class="tab" href="/search.html?q=nba">NBA</a><a class="tab" href="/search.html?q=racing">Racing</a><a class="tab" href="/search.html?q=injuries">Injuries</a><a class="tab" href="/search.html?q=betfair">Betfair</a></div>
+  <p class="big" id="count" role="status">Covers every page here and all <span data-cat="tools">996</span> tools.</p>
   <div id="results"></div>
+</div>
 </main>
-
-<footer>
-  © 2026 sportsdata · <a href="/sitemap.html">Sitemap</a> · <a href="/terms.html">Terms</a> ·
-  <a href="/privacy.html">Privacy</a> · <a href="/accessibility.html">Accessibility</a> · <a href="https://ko-fi.com/danieltomaro" target="_blank" rel="noopener">Support on Ko-fi</a>
-</footer>
-
+<script src="/assets/catalogue.js"></script>
 <script>
 (() => {
+  /* t title, u address, d what it says, k words people might type. Add new pages here. */
   const PAGES = [
-    { t: "Home — live odds & stats in your own AI tool", u: "/",
-      d: "Free, open-source MCP server giving Claude, Cursor or any AI client live sports data and cross-book odds from 64 providers.",
-      k: "home mcp server download install claude cursor odds stats free open source afl nrl nba mlb nfl nhl epl cricket golf tennis f1 ufc wnba racing horse greyhound harness sportsbet tab pinnacle unibet pointsbet ladbrokes neds betr dabble fanduel kalshi polymarket" },
-    { t: "Browse every tool", u: "/#feeds",
-      d: "Pick an MCP provider to see exactly what it gives you — every tool across 64 data providers.",
-      k: "tools catalogue providers browse api endpoints" },
-    { t: "Get it — free & open source", u: "/#get",
-      d: "Install with uvx sportsdata-mcp serve, add to Cursor, or download the prebuilt app.",
-      k: "download install setup pypi uvx cursor claude desktop app pricing free" },
-    { t: "Watch the agents work", u: "/#demo",
-      d: "A recorded preview of the agent app routing a question to a specialist, calling real data tools and answering with sources.",
-      k: "demo agents preview video playback" },
-    { t: "Agent types — which specialist to leverage", u: "/agents.html",
-      d: "The full agent roster in six kinds — router, data specialists, quant, guardrails, domain and meta — plus the anatomy of an agent spec and the FPL Manager agent as a worked example.",
-      k: "agents roster specialist orchestrator odds specialist stats racing prediction market modelling backtester value scout arb hunter bet tracker bankroll fantasy fpl fantasy premier league captaincy transfers chips agent builder generalist skills spec yaml capabilities groups ops plane" },
-    { t: "FPL Manager agent", u: "/agents.html#fpl",
-      d: "Fantasy Premier League agent: squad review, captaincy, transfers and chip timing — proposes changes for your policy to approve, with the full spec and the groups-vs-capabilities tool budget explained.",
-      k: "fpl fantasy premier league agent captain vice transfers wildcard free hit bench boost triple captain chips squad gameweek deadline selling price advisory" },
-    { t: "Racing board terminal", u: "/board/",
-      d: "Live racing money flow — which runners are shortening, fair price per runner, and value across Sportsbet, PointsBet and Betfair.",
-      k: "racing board terminal horses greyhounds harness money flow firmers steam betfair" },
-    { t: "Sports board terminal", u: "/sports/",
-      d: "Prediction markets and the exchange as the sharp line — Kalshi, Polymarket, Betfair, Pinnacle — with bookmakers measured for value.",
-      k: "sports board terminal sharp line kalshi polymarket pinnacle sgm same game multi value" },
-    { t: "Questions, answered (FAQ)", u: "/about.html#faq",
-      d: "What MCP is, what it costs, which sports and bookmakers are covered, and how to install it.",
-      k: "faq questions help what is mcp cost price install privacy advice afl nrl nba mlb nfl nhl epl cricket golf tennis f1 ufc racing bookmakers coverage" },
-    { t: "Terms of Service", u: "/terms.html", d: "The legal rules for using sportsdata.",
-      k: "terms conditions legal licence liability" },
-    { t: "Privacy Policy", u: "/privacy.html", d: "How sportsdata handles personal information, tracking and analytics.",
-      k: "privacy data cookies tracking analytics gdpr personal information" },
-    { t: "Accessibility Statement", u: "/accessibility.html", d: "Our commitment to WCAG 2.2 AA and how to report a barrier.",
-      k: "accessibility wcag screen reader keyboard contrast a11y" },
-    { t: "Sitemap", u: "/sitemap.html", d: "Every page on sportsdata-ai.com in one list.",
-      k: "sitemap index pages navigation" },
-    { t: "Support on Ko-fi ☕", u: "https://ko-fi.com/danieltomaro",
-      d: "Everything stays free either way — donations just help keep the feeds maintained.",
-      k: "support donate donation ko-fi kofi sponsor coffee tip contribute funding" }
+    { t: "Home", u: "/", d: "Sports data for your AI: what it is, the tools, and how to get it.", k: "mcp server download install claude cursor odds stats free open source" },
+    { t: "Every tool, by provider", u: "/#feeds", d: "What each tool takes and what comes back.", k: "tools catalogue providers browse api endpoints afl nrl nba mlb nfl nhl epl cricket golf tennis f1 ufc racing sportsbet tab pinnacle betfair" },
+    { t: "Get it", u: "/#get", d: "Install the server with one line, add it to Cursor, or download the agents app.", k: "download install setup pypi uvx cursor claude desktop app pricing free" },
+    { t: "Set it up", u: "/thanks.html", d: "Three steps from the download to your first question.", k: "install setup download mac windows unsigned help" },
+    { t: "A recorded run", u: "/#demo", d: "A real question, the tools it called and the answer.", k: "demo agents preview recording example" },
+    { t: "Agents", u: "/agents.html", d: "The 32 agents and what each one does.", k: "agents roster specialist orchestrator odds stats racing modelling backtester value arb bet tracker bankroll fantasy builder skills spec yaml" },
+    { t: "FPL Manager", u: "/agents.html#fpl", d: "The Fantasy Premier League agent, opened up.", k: "fpl fantasy premier league agent captain transfers wildcard chips squad" },
+    { t: "Can the agents place bets?", u: "/agents.html#betting", d: "Only if you set it up. Every bookmaker starts on paper.", k: "place bet betting paper ask auto limits sportsbet tab ladbrokes neds unibet" },
+    { t: "Racing board", u: "/board/", d: "Which runners the money is coming for, across the tote, the exchange and the bookmakers.", k: "racing horses greyhounds harness money flow firmers betfair tote prices live" },
+    { t: "Racing board record", u: "/board/model.html", d: "How the racing picks have gone, and where they come from.", k: "record picks results roi model fair price racing" },
+    { t: "Sports board", u: "/sports/", d: "Each bookmaker's price beside the exchanges and prediction markets.", k: "sharp line kalshi polymarket pinnacle betfair sgm same game multi value prices live" },
+    { t: "Pricing engines", u: "/engines.html", d: "Which betting markets the engines can price, by sport.", k: "engines simulation markets pricing fair price coverage" },
+    { t: "How it works", u: "/about.html", d: "From your question to an answer you can check.", k: "about how works architecture boards" },
+    { t: "Questions", u: "/about.html#faq", d: "What MCP is, what it costs, what is covered and how to install it.", k: "faq questions help what is mcp cost price install privacy keys coverage sports bookmakers" },
+    { t: "Terms", u: "/terms.html", d: "The licence, other providers' terms, and the limits.", k: "terms conditions legal licence liability" },
+    { t: "Privacy", u: "/privacy.html", d: "What is collected and what is not.", k: "privacy data cookies tracking analytics personal information" },
+    { t: "Accessibility", u: "/accessibility.html", d: "What works, what doesn't yet, and how to report a problem.", k: "accessibility wcag screen reader keyboard contrast" },
+    { t: "Every page", u: "/sitemap.html", d: "The whole site in one list.", k: "sitemap index pages" },
+    { t: "MarketMover", u: "https://marketmover.net/?utm_source=sportsdata&utm_medium=search&utm_campaign=crosspromo", d: "Bookmaker prices side by side for Australian and New Zealand racing, the NBA and cricket. 18+.", k: "marketmover odds comparison prices racing nba cricket bookmakers live" },
+    { t: "Support on Ko-fi", u: "https://ko-fi.com/danieltomaro", d: "A gift. Everything stays free either way.", k: "support donate donation ko-fi kofi sponsor coffee" }
   ];
-
-  const esc = (s) => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
-  const params = new URLSearchParams(location.search);
-  const q = (params.get("q") || "").trim();
-  const input = document.getElementById("q");
-  const countEl = document.getElementById("count");
-  const outEl = document.getElementById("results");
-  input.value = q;
-  if (!q) input.focus();
-
-  const hl = (text, needle) => {
-    const safe = esc(text);
-    if (!needle) return safe;
-    const rx = new RegExp("(" + needle.replace(/[.*+?^${}()|[\]\\]/g, "\\$&") + ")", "ig");
-    return safe.replace(rx, "<mark>$1</mark>");
-  };
-
-  const suggestions = () => `<div class="sugg">
-      <a href="/search.html?q=afl">afl</a><a href="/search.html?q=odds">odds</a>
-      <a href="/search.html?q=ladder">ladder</a><a href="/search.html?q=racing">racing</a>
-      <a href="/search.html?q=betfair">betfair</a><a href="/search.html?q=nba">nba</a>
-      <a href="/search.html?q=fixtures">fixtures</a></div>`;
-
-  if (!q) {
-    document.title = "Search — sportsdata";
-    countEl.textContent = "Type a query above to search the site and the tool catalogue.";
-    outEl.innerHTML = `<h2 class="grp">Popular searches</h2>${suggestions()}`;
-    return;
-  }
-
-  document.title = `${q} — search — sportsdata`;
-  const needle = q.toLowerCase();
-
-  const pageHits = PAGES
-    .map(p => {
-      const hay = (p.t + " " + p.d + " " + p.k).toLowerCase();
-      if (!hay.includes(needle)) return null;
-      let score = 0;
-      if (p.t.toLowerCase().includes(needle)) score += 10;
-      if (p.k.toLowerCase().split(/\s+/).includes(needle)) score += 6;
-      if (p.d.toLowerCase().includes(needle)) score += 2;
-      return { p, score: score || 1 };
-    })
-    .filter(Boolean)
-    .sort((a, b) => b.score - a.score)
-    .map(x => x.p);
-
-  // external entries carry a full URL; internal ones are site-relative and get the domain prefixed
-  const isExternal = (u) => /^https?:\/\//.test(u);
-  const label = (u) => isExternal(u) ? u.replace(/^https?:\/\//, "") : "sportsdata-ai.com" + u;
-
-  const renderPages = () => pageHits.length
-    ? `<h2 class="grp">Pages</h2>` + pageHits.map(p =>
-        `<a class="res" href="${esc(p.u)}"${isExternal(p.u) ? ' target="_blank" rel="noopener"' : ""}>
-           <div class="t">${hl(p.t, q)}</div>
-           <div class="u">${esc(label(p.u))}</div>
-           <div class="d">${hl(p.d, q)}</div>
-         </a>`).join("")
-    : "";
-
-  outEl.innerHTML = renderPages() + `<div id="tools-slot"></div>`;
-  countEl.textContent = `Searching the tool catalogue for “${q}”…`;
-
-  fetch("/catalogue.json", { cache: "force-cache" })
-    .then(r => { if (!r.ok) throw new Error(r.status); return r.json(); })
-    .then(cat => {
-      const LIMIT = 60;
-      const hits = [];
-      for (const prov of cat.providers || []) {
-        const provMatch = prov.name.toLowerCase().includes(needle) || prov.id.toLowerCase().includes(needle);
-        for (const t of prov.tools || []) {
-          const nameHit = t.name.toLowerCase().includes(needle);
-          const descHit = (t.desc || "").toLowerCase().includes(needle);
-          if (!nameHit && !descHit && !provMatch) continue;
-          hits.push({ prov, t, score: nameHit ? 10 : descHit ? 4 : 1 });
-        }
-      }
-      hits.sort((a, b) => b.score - a.score);
-
-      const total = pageHits.length + hits.length;
-      countEl.textContent = total
-        ? `${total} result${total === 1 ? "" : "s"} for “${q}”`
-        : `No results for “${q}”`;
-
-      const slot = document.getElementById("tools-slot");
-      if (!hits.length) {
-        slot.innerHTML = pageHits.length ? "" : `<div class="empty">
-            Nothing matched <b>${esc(q)}</b>.<br><br>
-            Try a sport (<a href="/search.html?q=afl">afl</a>), a bookmaker
-            (<a href="/search.html?q=betfair">betfair</a>), or browse
-            <a href="/#feeds">every tool by provider</a>.
-          </div>${suggestions()}`;
-        return;
-      }
-
-      const shown = hits.slice(0, LIMIT);
-      slot.innerHTML = `<h2 class="grp">Tools (${hits.length})</h2>` + shown.map(({ prov, t }) =>
-        `<a class="res" href="/#feeds">
-           <div class="t"><span class="toolname">${hl(t.name, q)}</span>
-             <span class="tag ${esc(prov.kind)}">${esc(prov.name)}</span></div>
-           <div class="d">${hl(t.desc || "No description.", q)}</div>
-         </a>`).join("") +
-        (hits.length > LIMIT
-          ? `<div class="more">Showing the first ${LIMIT} of ${hits.length} matching tools —
-             <a href="/#feeds" style="color:var(--acc2)">browse them all by provider</a>.</div>`
-          : "");
-    })
-    .catch(() => {
-      const total = pageHits.length;
-      countEl.textContent = total ? `${total} result${total === 1 ? "" : "s"} for “${q}”` : `No results for “${q}”`;
-      const slot = document.getElementById("tools-slot");
-      slot.innerHTML = `<div class="empty">The tool catalogue couldn't be loaded right now.
-        You can still <a href="/#feeds">browse every tool by provider</a>.</div>`;
-    });
+  const { load, find, first, esc } = window.Catalogue;
+  const q = (new URLSearchParams(location.search).get("q") || "").trim();
+  const count = document.getElementById("count"), out = document.getElementById("results");
+  document.getElementById("q").value = q;
+  if (!q) return;
+  document.title = q + " | Search | sportsdata";
+  const words = q.toLowerCase().match(/[a-z0-9-]+/g) || [];
+  const pages = PAGES.map((p) => {
+    const t = p.t.toLowerCase(), all = (p.t + " " + p.d + " " + p.k).toLowerCase();
+    return { p, s: words.every((w) => all.includes(w)) ? words.reduce((n, w) => n + (t.includes(w) ? 5 : 1), 0) : 0 };
+  }).filter((x) => x.s).sort((a, b) => b.s - a.s).slice(0, 6);
+  const row = (u, t, d) => `<li><a href="${esc(u)}"${/^http/.test(u) ? ' target="_blank" rel="noopener"' : ""}><b>${t}</b><span>${d}</span></a></li>`;
+  const list = (h, rows) => rows.length ? `<h2 class="mid">${h}</h2><ul class="rows">${rows.join("")}</ul>` : "";
+  const pagesHtml = list("Pages", pages.map(({ p }) => row(p.u, esc(p.t), esc(p.d))));
+  out.innerHTML = pagesHtml;
+  load().then((c) => {
+    const hits = find(c, q), full = hits.filter((h) => h.all), use = full.length ? full : hits.slice(0, 12);
+    const shown = use.slice(0, 40), n = pages.length + use.length;
+    count.textContent = !n ? `Nothing matches “${q}”. Try a sport, a bookmaker or a single word.`
+      : `${n} result${n === 1 ? "" : "s"} for “${q}”`;
+    out.innerHTML = pagesHtml + list(full.length || !use.length ? "Tools" : "Tools that match some of it",
+      shown.map(({ t }) => row(`/?tool=${encodeURIComponent(t.name)}#feeds`, `<code>${esc(t.name)}</code>`, `${esc(first(t.desc))}<br><span class="note">${esc(t.p.name)}</span>`)))
+      + (use.length > shown.length ? `<p class="note gap">Showing 40 of ${use.length}. Add a word to narrow it down.</p>` : "");
+  }).catch(() => {
+    count.textContent = pages.length ? `${pages.length} page${pages.length === 1 ? "" : "s"} for “${q}”. The tool list didn't load.` : "The tool list didn't load. Refresh to try again.";
+  });
 })();
 </script>
-<!-- Cloudflare Web Analytics. The token is a PUBLIC site identifier, not a
-     secret — it ships in the HTML of every page by design. Privacy-preserving: no
-     cookies, no fingerprinting, no cross-site tracking, which is why privacy.html
-     does not need a cookie banner. -->
-<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "5740db870bb34d4b844d2a9d8cce3455"}'></script>
+<!-- shell:foot -->
+<footer class="wrap foot"><div>
+  <ul><li><a href="/#feeds">Tools</a></li><li><a href="/agents.html">Agents</a></li><li><a href="/board/">Racing board</a></li><li><a href="/sports/">Sports board</a></li><li><a href="/about.html">How it works</a></li><li><a href="/engines.html">Pricing engines</a></li></ul>
+  <ul><li><a href="/#get">Get it</a></li><li><a href="https://github.com/DanielTomaro13/sportsdata-mcp" target="_blank" rel="noopener">Server source</a></li><li><a href="https://github.com/DanielTomaro13/sportsdata-agents" target="_blank" rel="noopener">Agents source</a></li><li><a href="https://ko-fi.com/danieltomaro" target="_blank" rel="noopener">Support on Ko-fi</a></li><li><a href="mailto:danieltomaro@icloud.com">Contact</a></li><li><a href="https://danieltomaro.com" target="_blank" rel="noopener">Daniel Tomaro</a></li></ul>
+  <ul><li><a href="/search.html">Search</a></li><li><a href="/sitemap.html">Sitemap</a></li><li><a href="/terms.html">Terms</a></li><li><a href="/privacy.html">Privacy</a></li><li><a href="/accessibility.html">Accessibility</a></li><li><a href="https://marketmover.net/?utm_source=sportsdata&amp;utm_medium=footer_search&amp;utm_campaign=crosspromo" target="_blank" rel="noopener">MarketMover</a></li></ul>
+  <p class="games">Free games from the same maker<br><a href="https://afl23-0.com" target="_blank" rel="noopener">AFL 23-0</a> <a href="https://nrl24-0.com" target="_blank" rel="noopener">NRL 24-0</a> <a href="https://nba82-0.com" target="_blank" rel="noopener">NBA 82-0</a> <a href="https://nbl33-0.com" target="_blank" rel="noopener">NBL 33-0</a> <a href="https://mlb162-0.com" target="_blank" rel="noopener">MLB 162-0</a> <a href="https://footballinvincibles.com" target="_blank" rel="noopener">Invincibles</a> <a href="https://f1slam.com" target="_blank" rel="noopener">F1 Slam</a> <a href="https://grandtennisslam.com" target="_blank" rel="noopener">Tennis Slam</a></p>
+</div>
+<p class="legal">18+. Gamble responsibly. <a href="https://www.gamblinghelponline.org.au" target="_blank" rel="noopener">Gambling Help Online</a> <a href="tel:1800858858">1800 858 858</a>. Information only, not betting or financial advice. Free and open source under the MIT licence. © 2026 sportsdata.</p>
+</footer>
+<!-- Cloudflare Web Analytics. The token is a public site identifier, not a secret. It sets no
+     cookies and does not track across sites, which is why there is no cookie banner. -->
+<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "5740db870bb34d4b844d2a9d8cce3455"}'></script><!-- /shell:foot -->
 </body>
 </html>
