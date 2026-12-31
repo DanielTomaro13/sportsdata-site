@@ -8,7 +8,7 @@
 .bd h2{font-size:21px;letter-spacing:-.022em;line-height:1.15}
 .bd .note{font-size:15px;line-height:1.4}
 .up{color:var(--up)}.down{color:var(--down)}
-.panel .mut,.mut{color:#ffffffb8}
+.mut{color:var(--soft)}.panel .mut{color:#ffffffb8}
 .none{padding:12px 0;color:#ffffffb8}
 
 .strip{position:sticky;top:68px;z-index:5;background:var(--ground);display:flex;flex-wrap:wrap;align-items:center;gap:6px 26px;padding:12px 0;margin-top:8px;font-size:16px}

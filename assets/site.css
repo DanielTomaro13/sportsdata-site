@@ -91,8 +91,7 @@ h2+p,h2+.big{margin-top:18px}
 /* commands you can copy */
 .cmd{display:flex;align-items:center;gap:10px;background:var(--ink);border-radius:14px;padding:7px 7px 7px 18px;margin-top:12px}
 .panel .cmd{background:var(--lift)}
-.cmd code{flex:1;overflow-x:auto;white-space:nowrap;scrollbar-width:none;font-size:16px;padding-block:9px}
-.cmd code::-webkit-scrollbar{display:none}
+.cmd code{flex:1;white-space:pre-wrap;overflow-wrap:anywhere;font-size:16px;line-height:1.4;padding-block:9px}
 .cmd button{flex:none;min-height:44px;min-width:84px;padding:0 16px;border-radius:10px;background:var(--lift);font-weight:600;font-size:15px;transition:background .2s,color .2s}
 .panel .cmd button{background:#3a3e46}
 .cmd button:hover{background:#fff;color:var(--ink)}
@@ -109,7 +108,7 @@ h2+p,h2+.big{margin-top:18px}
 table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}
 th,td{text-align:left;padding:11px 14px 11px 0;border-bottom:1.5px solid var(--line);vertical-align:top}
 th{font-weight:600;font-size:15px}
-td.n,th.n{text-align:right}
+td.n,th.n{text-align:right;white-space:nowrap}
 
 /* long text */
 .prose{max-width:46em}

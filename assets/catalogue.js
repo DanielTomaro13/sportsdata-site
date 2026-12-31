@@ -16,11 +16,12 @@
   const shut = (s) => (s.split("(").length > s.split(")").length ? s.slice(0, s.lastIndexOf(" (")) : s);
   const first = (d, max = 96) => {
     const t = (d || "").replace(/\s+/g, " ").replace(/ [—–] /g, ", ").trim()
-      .replace(/^[A-Z][A-Z' ]{7,}[A-Z](?= )/, (m) => m[0] + m.slice(1).toLowerCase());
-    const s = (t.match(/^.{20,}?[.!?](?=\s|$)/) || [t])[0].replace(/\.$/, "");
+      .replace(/^[A-Z][A-Z' ]{7,}[A-Z](?= )/, (m) => m[0] + m.slice(1).toLowerCase())
+      .replace(/\b(incl|e\.g|i\.e|vs|etc|approx)\.(?= )/gi, "$1\u2024");   // not the end of a sentence
+    const s = (t.match(/^.{20,}?[.!?](?=\s|$)/) || [t])[0].replace(/\.$/, "").replace(/\u2024/g, ".");
     if (s.length <= max) return s;
     const cut = s.slice(0, max), at = Math.max(cut.lastIndexOf(", "), cut.lastIndexOf(" ("), cut.lastIndexOf(" - "), cut.lastIndexOf("; "), cut.lastIndexOf(": "));
-    return at > 34 ? shut(cut.slice(0, at)) : shut(cut.slice(0, cut.lastIndexOf(" "))) + "…";
+    return at > 34 ? shut(cut.slice(0, at)) : shut(cut.slice(0, cut.lastIndexOf(" "))).replace(/,?( (and|or|of|the|a|an|with|for|to|in))+$/, "") + "…";
   };
   let ready = null;
   const load = () => ready ??= fetch("/catalogue.json").then((r) => { if (!r.ok) throw new Error(r.status); return r.json(); }).then((c) => {

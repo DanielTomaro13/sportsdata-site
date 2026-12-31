@@ -302,6 +302,7 @@
     const key = mkey + ":" + sel, i = sgm.legs.findIndex((l) => l.key === key);
     if (i >= 0) sgm.legs.splice(i, 1);  // toggle off
     else {
+      sgm.legs = sgm.legs.filter((l) => !l.key.startsWith(mkey + ":"));  // one side of a market at a time
       const v = m.value[sel] || {};
       // market, selection and line ride along so the engine can price the legs jointly;
       // without them it can't identify the leg and we'd fall back to the independent product.

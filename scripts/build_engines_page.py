@@ -94,10 +94,10 @@ def example_table(rows: list[dict]) -> str:
         body.append(
             f'<tr><td><b>{html.escape(label(row["market"]).capitalize())}</b><br>'
             f'<span class="note">{html.escape(NOTES.get(row["market"], row["note"]))}</span></td>'
-            f'<td>{html.escape(pick)}{line}</td><td class="n">{row["probability"] * 100:.1f}%</td>'
-            f'<td class="n">{err}</td><td class="n">{odds}</td></tr>')
+            f'<td>{html.escape(pick)}{line}</td><td class="n">{row["probability"] * 100:.1f}%<br>'
+            f'<span class="note">{err}</span></td><td class="n">{odds}</td></tr>')
     return ('<div class="panel scroll"><table><thead><tr><th>Market</th><th>Selection</th><th class="n">Chance</th>'
-            '<th class="n">Error</th><th class="n">Fair price</th></tr></thead>'
+            '<th class="n">Fair price</th></tr></thead>'
             f"<tbody>{''.join(body)}</tbody></table></div>")
 
 
