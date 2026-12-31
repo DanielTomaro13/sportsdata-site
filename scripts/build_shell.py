@@ -35,9 +35,6 @@ PAGES = {
     "thanks.html": "",
     "404.html": "",
     "maintenance.html": "",
-    "board/index.html": "/board/",
-    "board/model.html": "/board/",
-    "sports/index.html": "/sports/",
 }
 
 
@@ -49,8 +46,6 @@ def mm(path: str, medium: str) -> str:
 NAV = [
     ("/#feeds", "Tools"),
     ("/agents.html", "Agents"),
-    ("/board/", "Racing board"),
-    ("/sports/", "Sports board"),
     ("/about.html", "How it works"),
     ("/search.html", "Search"),
     (mm("", "nav"), "MarketMover"),
@@ -136,8 +131,8 @@ def top(current: str) -> str:
 def foot(page: str) -> str:
     spot = page.split("/")[0].removesuffix(".html").replace("index", "home")
     cols = [
-        [("/#feeds", "Tools"), ("/agents.html", "Agents"), ("/board/", "Racing board"), ("/sports/", "Sports board"),
-         ("/about.html", "How it works"), ("/engines.html", "Pricing engines")],
+        [("/#feeds", "Tools"), ("/agents.html", "Agents"), ("/about.html", "How it works"),
+         ("/engines.html", "Pricing engines")],
         [("/#get", "Get it"), ("https://github.com/DanielTomaro13/sportsdata-mcp", "Server source"),
          ("https://github.com/DanielTomaro13/sportsdata-agents", "Agents source"),
          ("https://ko-fi.com/danieltomaro", "Support on Ko-fi"), ("mailto:danieltomaro@icloud.com", "Contact"),

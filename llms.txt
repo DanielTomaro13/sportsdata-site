@@ -27,12 +27,9 @@ their home region.
 - [Home](https://sportsdata-ai.com/): What the server is, the tool browser, a recorded demo and how to get it.
 - [Browse every tool](https://sportsdata-ai.com/#feeds): Every tool by provider, with arguments and sample responses.
 - [Get it](https://sportsdata-ai.com/#get): The server for your AI app, and the agents app.
-- [How it works](https://sportsdata-ai.com/about.html): How a question gets answered, how to read the boards, and common questions.
+- [How it works](https://sportsdata-ai.com/about.html): How a question gets answered, and common questions.
 - [Agents](https://sportsdata-ai.com/agents.html): The 32 agents, what each may and may not do, and the FPL Manager agent in full.
 - [Pricing engines](https://sportsdata-ai.com/engines.html): The market types each sport's pricing engine covers.
-- [Racing board](https://sportsdata-ai.com/board/): Which runners the money is coming for, a fair price for each, and bookmaker prices. Live when its server is up; otherwise it shows an old capture with its date, whose prices are not current.
-- [How the racing board works](https://sportsdata-ai.com/board/model.html): What its picks mean and their record, which is a loss so far.
-- [Sports board](https://sportsdata-ai.com/sports/): Bookmaker prices beside a sharp price from exchanges and prediction markets, and a same-game multi pricer. Live or a dated capture, as above.
 - [Search](https://sportsdata-ai.com/search.html): Search the site and every tool.
 - [Sitemap](https://sportsdata-ai.com/sitemap.html): Every page in one list.
 

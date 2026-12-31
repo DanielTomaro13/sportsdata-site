@@ -22,12 +22,4 @@
     clearTimeout(b._t);
     b._t = setTimeout(() => { b.textContent = "Copy"; b.classList.remove("done"); }, 1800);
   });
-
-  // <span data-probe="https://…/api/health">: says "Live now" only after that server has answered
-  for (const el of document.querySelectorAll("[data-probe]")) {
-    fetch(el.dataset.probe, { signal: AbortSignal.timeout?.(6000), cache: "no-store" })
-      .then((r) => r.ok ? r.json() : Promise.reject())
-      .then((j) => { if (!j.ok) throw 0; el.textContent = "Live now"; el.classList.add("live"); })
-      .catch(() => { el.textContent = "Live feed off, old capture only"; });
-  }
 })();

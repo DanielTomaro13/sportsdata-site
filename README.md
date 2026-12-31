@@ -14,8 +14,6 @@ step on the server. This repo is the source of truth for every page.
 | --- | --- |
 | `index.html` | Home page. Tool map and browser, recorded demo, downloads, FAQ. |
 | `engines.html` | **Generated**, do not edit by hand. Run `python3 scripts/build_engines_page.py`. |
-| `board/`, `sports/` | The two boards. They read the homelab backends (`live.` and `sportslive.` subdomains, via Cloudflare Tunnel). When a backend can't be reached they show `*/data/replay.json` with the date it was taken. |
-| `board/model.html` | How the racing board picks, and its record. |
 | `search.html` | Site search: the page list plus `catalogue.json`. |
 | `sitemap.html` | Human-readable sitemap. |
 | `thanks.html` | Install steps. Linked from the download button. |
@@ -23,7 +21,6 @@ step on the server. This repo is the source of truth for every page.
 | `maintenance.html` | Placeholder. Not linked; swap in by hand if ever needed. |
 | `terms.html`, `privacy.html`, `accessibility.html` | Legal pages. |
 | `assets/site.css`, `assets/site.js` | The look and the shared behaviour of every page. Colours are variables at the top of `site.css`. |
-| `assets/board.css`, `assets/board.js` | What the two boards share. |
 | `assets/home.js`, `assets/catalogue.js` | The home page, and tool search (home and search pages). |
 | `assets/inter-tight.woff2` | The typeface, self-hosted, with its licence beside it. |
 
@@ -40,13 +37,7 @@ python3 scripts/build_shell.py --check  # exit 1 if a page is out of date
 A new page needs `shell:head`, `shell:top` and `shell:foot` regions and an entry in that
 script's `PAGES`. The footer region carries the analytics beacon.
 
-## The boards must not mislead
-
-- "Live" appears only after the server has sent data, and changes when that data stops.
-- Old prices always show the date they were taken, read from the capture itself, and link to
-  MarketMover for current ones.
-- Picks and value show the record beside them. If there is no record, they are hidden.
-- To test live mode without the backends, point the pages at a stub with `?api=<url>`.
+## MarketMover links
 
 MarketMover covers Australian and New Zealand racing, the NBA and cricket. Don't claim more.
 Links to it go through `mm()` in `scripts/build_shell.py` or carry the same three `utm_` tags,
