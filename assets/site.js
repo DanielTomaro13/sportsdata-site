@@ -1,8 +1,10 @@
 /* Small things every page uses. Nothing here is needed to read a page. */
 (() => {
-  // the narrow-screen menu closes when you pick a link on the same page
-  const menu = document.getElementById("menu");
-  menu?.addEventListener("click", (e) => { if (e.target.closest("a") && menu.matches(":popover-open")) menu.hidePopover(); });
+  // the narrow-screen menus close when you pick a link on the same page
+  for (const id of ["menu", "sites"]) {
+    const menu = document.getElementById(id);
+    menu?.addEventListener("click", (e) => { if (e.target.closest("a") && menu.matches(":popover-open")) menu.hidePopover(); });
+  }
 
   // copy buttons: <button data-copy="text">
   document.addEventListener("click", async (e) => {

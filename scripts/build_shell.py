@@ -52,6 +52,22 @@ NAV = [
     ("https://danieltomaro.com", "Daniel Tomaro"),
 ]
 
+# Slim strip above the main nav. SportsData is this site; the rest open in a new tab.
+SITES = [
+    ("https://f1slam.com", "F1 Slam"),
+    ("https://nba82-0.com", "NBA 82-0"),
+    ("https://afl23-0.com", "AFL 23-0"),
+    ("https://mlb162-0.com", "MLB 162-0"),
+    ("https://nrl24-0.com", "NRL 24-0"),
+    ("https://nbl33-0.com", "NBL 33-0"),
+    ("https://grandtennisslam.com", "Grand Tennis Slam"),
+    ("https://footballinvincibles.com", "Football Invincibles"),
+    ("https://cricket-sweep.com", "Cricket Sweep"),
+    ("/", "SportsData"),
+    (mm("", "sites"), "MarketMover"),
+    ("https://danieltomaro.com", "Daniel Tomaro"),
+]
+
 GAMES = [
     ("AFL 23-0", "https://afl23-0.com"),
     ("NRL 24-0", "https://nrl24-0.com"),
@@ -110,22 +126,35 @@ def head() -> str:
 <script src="/assets/site.js" defer></script>"""
 
 
-def link(href: str, text: str, current: bool = False) -> str:
+def link(href: str, text: str, current: bool = False, current_value: str = "page") -> str:
     out = ' target="_blank" rel="noopener"' if href.startswith("http") else ""
-    cur = ' aria-current="page"' if current else ""
+    cur = f' aria-current="{current_value}"' if current else ""
     return f'<a href="{href}"{out}{cur}>{text}</a>'
+
+
+def sites() -> str:
+    links = "\n    ".join(link(h, t, h == "/", "true") for h, t in SITES)
+    return f"""<div class="sites"><div class="wrap">
+  <button type="button" popovertarget="sites">Sites</button>
+  <nav id="sites" popover aria-label="Our sites">
+    {links}
+  </nav>
+</div></div>"""
 
 
 def top(current: str) -> str:
     links = "\n    ".join(link(h, t, h == current) for h, t in NAV)
     return f"""<a class="skip" href="#main-content">Skip to content</a>
+<div class="chrome">
+{sites()}
 <header class="top"><div class="wrap">
   <a class="home" href="/">sportsdata</a>
   <button type="button" popovertarget="menu">Menu</button>
   <nav id="menu" popover aria-label="Main">
     {links}
   </nav>
-</div></header>"""
+</div></header>
+</div>"""
 
 
 def foot(page: str) -> str:
@@ -191,7 +220,7 @@ def main() -> int:
     for page in PAGES:
         path = ROOT / page
         old = path.read_text(encoding="utf-8")
-        for need in ("head", "foot"):
+        for need in ("head", "top", "foot"):
             if f"<!-- shell:{need} -->" not in old:
                 raise SystemExit(f"{page} has no shell:{need} region")
         new = stamp(page, old, n)

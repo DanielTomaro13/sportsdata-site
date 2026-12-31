@@ -26,7 +26,7 @@ step on the server. This repo is the source of truth for every page.
 
 ## The shared parts of each page
 
-The head links (and the page-transition rule), header, footer, FAQ, FAQ structured data and tool counts are written once, in
+The head links (and the page-transition rule), sites bar, header, footer, FAQ, FAQ structured data and tool counts are written once, in
 `scripts/build_shell.py`, and stamped into the `<!-- shell:… -->` regions of every page:
 
 ```
@@ -36,6 +36,11 @@ python3 scripts/build_shell.py --check  # exit 1 if a page is out of date
 
 A new page needs `shell:head`, `shell:top` and `shell:foot` regions and an entry in that
 script's `PAGES`. The footer region carries the analytics beacon.
+
+## Other sites
+
+The slim bar above the main nav lists the owner's sites (`SITES` in `scripts/build_shell.py`).
+SportsData is marked as the current site. MarketMover is labelled by name only.
 
 ## MarketMover links
 
