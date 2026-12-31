@@ -29,7 +29,7 @@ step on the server. This repo is the source of truth for every page.
 
 ## The shared parts of each page
 
-The head links, header, footer, FAQ, FAQ structured data and tool counts are written once, in
+The head links (and the page-transition rule), header, footer, FAQ, FAQ structured data and tool counts are written once, in
 `scripts/build_shell.py`, and stamped into the `<!-- shell:… -->` regions of every page:
 
 ```

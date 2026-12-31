@@ -146,7 +146,6 @@ a[href^="tel:"]{white-space:nowrap}
    Where a browser can't do it, everything is simply there. */
 @media(prefers-reduced-motion:no-preference){
  html{scroll-behavior:smooth}
- @view-transition{navigation:auto}
  ::view-transition-old(root),::view-transition-new(root){animation-duration:.28s;animation-timing-function:var(--ease)}
  @supports (animation-timeline:view()){
   .rise{animation:rise linear both;animation-timeline:view();animation-range:entry 0% entry 55%}

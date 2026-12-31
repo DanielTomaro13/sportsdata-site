@@ -18,6 +18,7 @@
 body[data-mode=capture] .hide-old{display:none!important}
 
 /* shown only when the live feed is off */
+#detail{scroll-margin-top:50px}
 #banner{border-block:1.5px solid #fff;padding:20px 0 22px;margin-top:20px;display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,.7fr);gap:22px clamp(24px,5vw,84px);align-items:end}
 #banner h2{font-size:clamp(26px,2.6vw,38px);letter-spacing:-.036em;line-height:1.05}
 #banner p{font-size:18px;line-height:1.4;margin-top:8px}
