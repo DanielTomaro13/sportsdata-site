@@ -1,143 +1,158 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Racing Board — Live Money Flow &amp; Value Terminal | sportsdata</title>
-  <meta name="description" content="Live racing money-flow terminal: which runners are firming as money arrives, a fair price for every runner, and value across Sportsbet, PointsBet and Betfair." />
-  <link rel="canonical" href="https://sportsdata-ai.com/board/" />
-  <meta name="robots" content="index, follow, max-image-preview:large" />
-  <meta name="theme-color" content="#0a0a0c" />
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230a0a0c'/%3E%3Cpath d='M5 21 L13 13 L18 17 L27 7' stroke='%23ffb000' stroke-width='2.6' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E" />
-  <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png" />
-  <meta property="og:type" content="website" />
-  <meta property="og:site_name" content="sportsdata" />
-  <meta property="og:url" content="https://sportsdata-ai.com/board/" />
-  <meta property="og:title" content="Racing Board — live money flow &amp; value terminal" />
-  <meta property="og:description" content="Which runners are shortening, a fair price per runner, and value across Sportsbet, PointsBet and Betfair." />
-  <meta property="og:image" content="https://sportsdata-ai.com/assets/og-cover.jpg" />
-  <meta property="og:image:width" content="1200" />
-  <meta property="og:image:height" content="630" />
-  <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:image" content="https://sportsdata-ai.com/assets/og-cover.jpg" />
-  <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@type": "BreadcrumbList",
-    "itemListElement": [
-      { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://sportsdata-ai.com/" },
-      { "@type": "ListItem", "position": 2, "name": "Racing board", "item": "https://sportsdata-ai.com/board/" }
-    ]
-  }
-  </script>
-  <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@type": "WebApplication",
-    "name": "Racing Board Terminal",
-    "url": "https://sportsdata-ai.com/board/",
-    "description": "A live money-flow terminal for Australian racing: tote pool share and price movement per runner, a de-vigged fair price, cross-book value against Sportsbet, PointsBet and Betfair, and a price generator for exotics and same-race multis.",
-    "applicationCategory": "SportsApplication",
-    "operatingSystem": "Any (web browser)",
-    "browserRequirements": "Requires JavaScript",
-    "isAccessibleForFree": true,
-    "offers": {
-      "@type": "Offer",
-      "price": "0",
-      "priceCurrency": "AUD"
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Racing Board: Money Flow and Prices by Runner | sportsdata</title>
+<meta name="description" content="A free racing board: which runners the money is coming for, a fair price for each, and the best price across Sportsbet, PointsBet, BetR and Betfair.">
+<link rel="canonical" href="https://sportsdata-ai.com/board/">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="sportsdata">
+<meta property="og:url" content="https://sportsdata-ai.com/board/">
+<meta property="og:title" content="Racing board">
+<meta property="og:description" content="Which runners the money is coming for, a fair price for each, and the best bookmaker price.">
+<meta property="og:image" content="https://sportsdata-ai.com/assets/og-cover.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Racing board">
+<meta name="twitter:description" content="Which runners the money is coming for, a fair price for each, and the best bookmaker price.">
+<meta name="twitter:image" content="https://sportsdata-ai.com/assets/og-cover.jpg">
+<!-- shell:head --><meta name="theme-color" content="#006a70">
+<link rel="icon" href="/assets/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
+<link rel="preload" href="/assets/inter-tight.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/site.css">
+<script src="/assets/site.js" defer></script><!-- /shell:head -->
+<link rel="stylesheet" href="/assets/board.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Home",
+      "item": "https://sportsdata-ai.com/"
     },
-    "isPartOf": {
-      "@type": "WebSite",
-      "name": "sportsdata",
-      "url": "https://sportsdata-ai.com/"
-    },
-    "publisher": {
-      "@type": "Organization",
-      "name": "sportsdata",
-      "url": "https://sportsdata-ai.com/"
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Racing board",
+      "item": "https://sportsdata-ai.com/board/"
     }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Racing board",
+  "url": "https://sportsdata-ai.com/board/",
+  "description": "A racing money-flow board: tote pool share and price movement for each runner, a fair price with the margin taken out, and bookmaker prices from Sportsbet, PointsBet, BetR and Betfair. Shows a dated capture when the live feed is off.",
+  "applicationCategory": "SportsApplication",
+  "operatingSystem": "Any (web browser)",
+  "browserRequirements": "Requires JavaScript",
+  "isAccessibleForFree": true,
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "AUD"
+  },
+  "isPartOf": {
+    "@type": "WebSite",
+    "name": "sportsdata",
+    "url": "https://sportsdata-ai.com/"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "sportsdata",
+    "url": "https://sportsdata-ai.com/"
   }
-  </script>
-  <link rel="stylesheet" href="styles.css" />
+}
+</script>
 </head>
-<body>
-  <div class="topbar">
-    <div class="brand"><span class="logo">▟</span> RACING<span class="accent">BOARD</span><span class="term">TERMINAL</span></div>
-    <nav class="sitelinks" aria-label="Site">
-      <a href="/" class="back" title="sportsdata-ai.com home">← HOME</a>
-      <a href="/sports/">SPORTS BOARD</a>
-      <a href="/agents.html" class="opt">AGENTS</a>
-      <a href="/#feeds" class="opt">TOOLS</a>
-      <a href="/search.html" class="opt">SEARCH</a>
-      <a href="https://danieltomaro.com" target="_blank" rel="noopener noreferrer">DANIEL TOMARO</a>
-    </nav>
-    <div class="spacer"></div>
-    <span class="stat-inline"><label>RACES</label><b id="s-races">–</b></span>
-    <span class="stat-inline"><label>FIRMERS</label><b id="s-firmers" class="up">–</b></span>
-    <span class="stat-inline"><label>BF MATCHED</label><b id="s-matched">–</b></span>
-    <span class="stat-inline"><label>NEXT</label><b id="s-next">–</b></span>
-    <span class="spacer"></span>
-    <span class="pill"><span id="conn" class="dot"></span><b id="conn-label">CONNECTING</b></span>
-    <span id="clock" class="clock"></span>
-    <a href="model.html" class="icon-btn" title="Data &amp; model">🧠</a>
-    <button id="alerts" class="icon-btn" title="Alert on strong steam (✓✓✓+)">🔔</button>
-    <button id="theme" class="icon-btn" title="Theme">◐</button>
+<body data-mode="connecting">
+<!-- shell:top --><a class="skip" href="#main-content">Skip to content</a>
+<header class="top"><div class="wrap">
+  <a class="home" href="/">sportsdata</a>
+  <button type="button" popovertarget="menu">Menu</button>
+  <nav id="menu" popover aria-label="Main">
+    <a href="/#feeds">Tools</a>
+    <a href="/agents.html">Agents</a>
+    <a href="/board/" aria-current="page">Racing board</a>
+    <a href="/sports/">Sports board</a>
+    <a href="/about.html">How it works</a>
+    <a href="/search.html">Search</a>
+    <a href="https://marketmover.net/?utm_source=sportsdata&amp;utm_medium=nav&amp;utm_campaign=crosspromo" target="_blank" rel="noopener">MarketMover</a>
+    <a href="https://danieltomaro.com" target="_blank" rel="noopener">Daniel Tomaro</a>
+  </nav>
+</div></header><!-- /shell:top -->
+<main id="main-content" class="wrap bd">
+<div class="bhead"><h1>Racing board</h1><p>Which runners the money is coming for, and what each bookmaker is paying.</p></div>
+<section id="banner" aria-label="Live feed off" hidden>
+  <div>
+    <h2>The live feed is off</h2>
+    <p>This is an old capture, taken <b id="taken"></b>. Every price below is long out of date. For today's Australian and New Zealand racing, use MarketMover.</p>
+    <div class="row"><a class="btn sun" href="https://marketmover.net/app/?utm_source=sportsdata&amp;utm_medium=board_banner&amp;utm_campaign=crosspromo" target="_blank" rel="noopener">See today's racing prices</a><a class="btn line" href="https://marketmover.net/movers?utm_source=sportsdata&amp;utm_medium=board_banner&amp;utm_campaign=crosspromo" target="_blank" rel="noopener">Racing movers</a></div>
+    <p class="note">18+. Gamble responsibly. <a href="https://www.gamblinghelponline.org.au" target="_blank" rel="noopener">Gambling Help Online</a> <a href="tel:1800858858">1800 858 858</a>.</p>
   </div>
-
-  <div id="banner" class="banner">
-    <span>REPLAY</span> animating a captured sequence of real market data — run live locally for real-time polling.
-    <a href="https://github.com/DanielTomaro13/RacingBoard#run-it-live" target="_blank" rel="noopener">HOW ›</a>
+  <div id="stepper" hidden>
+    <label for="step"><span>Step through the capture</span><output id="steptime"></output></label>
+    <div><input type="range" id="step" min="0" step="1"><button class="tab" type="button" id="play">Play</button></div>
   </div>
-
-  <!-- scrolling tape of runners shortening in price -->
-  <div class="tape-wrap"><div class="tape-label">▲ MONEY&nbsp;IN</div><div class="tape-track"><div id="tape" class="tape"></div></div></div>
-
-  <main>
-    <div class="col left">
-      <section class="panel" data-panel="scorecard">
-        <header><h2>SCORECARD</h2><span class="sub">win% · ROI · P&amp;L vs result</span><span class="count" id="score-races"></span></header>
-        <div id="scores" class="scores"></div>
-      </section>
-
-      <section class="panel" data-panel="following">
-        <header><h2>🔒 FOLLOWING</h2><span class="sub">committed · permanent · ½-Kelly</span>
-          <span class="ff-group"><button class="mini-toggle on" data-ff="ALL">ALL</button><button class="mini-toggle" data-ff="LIVE">LIVE</button><button class="mini-toggle" data-ff="DONE">DONE</button></span>
-          <span class="count" id="follow-count"></span></header>
-        <div id="follows" class="follows"></div>
-      </section>
-
-      <section class="panel" data-panel="races">
-        <header><h2>RACES</h2><span class="sub">nearest jump · live pick</span><span class="count" id="board-count"></span></header>
-        <div class="filters" id="code-filters">
-          <button data-code="ALL" class="active">ALL</button>
-          <button data-code="R"><i style="background:var(--code-R)"></i>R</button>
-          <button data-code="G"><i style="background:var(--code-G)"></i>G</button>
-          <button data-code="H"><i style="background:var(--code-H)"></i>H</button>
-        </div>
-        <div id="board" class="board scroll"></div>
-      </section>
-
-      <section class="panel" data-panel="signals">
-        <header><h2><span class="up">▲ MONEY</span> <span class="amberh">◆ VALUE</span></h2><span class="sub">firming &amp; overlays</span><button id="conf-filter" class="mini-toggle" title="Show only confirmed (2+ markets)">✓ only</button><span class="count" id="signals-count"></span></header>
-        <div id="signals" class="firmers scroll"></div>
-      </section>
-
-      <section class="panel" data-panel="firm">
-        <header><h2>🔮 PREDICTED FIRMERS</h2><span class="sub">heuristic · who'll shorten · <em>experimental</em></span><span class="count" id="firm-count"></span></header>
-        <div id="firm" class="firmpred scroll"></div>
-      </section>
+</section>
+<noscript><p class="big">This board needs JavaScript. For today's Australian and New Zealand racing, use MarketMover.</p><p class="row"><a class="btn sun" href="https://marketmover.net/app/?utm_source=sportsdata&amp;utm_medium=board_banner&amp;utm_campaign=crosspromo" target="_blank" rel="noopener">See today's racing prices</a><a class="btn line" href="https://marketmover.net/movers?utm_source=sportsdata&amp;utm_medium=board_banner&amp;utm_campaign=crosspromo" target="_blank" rel="noopener">Racing movers</a></p><p class="note">18+. Gamble responsibly. <a href="https://www.gamblinghelponline.org.au" target="_blank" rel="noopener">Gambling Help Online</a> <a href="tel:1800858858">1800 858 858</a>.</p></noscript>
+<div class="strip">
+  <span class="state" id="conn" role="status"><span id="conn-label">Connecting</span></span><span class="mut" id="clock"></span>
+  <span class="gap"></span>
+  <dl><div><dt>Races</dt><dd id="s-races">–</dd></div><div><dt>Shortening</dt><dd id="s-firmers">–</dd></div><div class="opt"><dt>Betfair matched</dt><dd id="s-matched">–</dd></div><div class="hide-old"><dt>Next</dt><dd id="s-next">–</dd></div></dl>
+  <button type="button" class="tab hide-old" id="alerts" aria-pressed="false">Sound alerts</button>
+</div>
+<div class="cols">
+  <div>
+    <section class="panel" id="races" aria-labelledby="races-h">
+      <div class="head"><h2 id="races-h">Races</h2><span class="count" id="board-count"></span></div>
+      <div class="filters" id="code-filters" role="group" aria-label="Kind of racing"><button type="button" class="tab" data-code="ALL" aria-pressed="true">All</button><button type="button" class="tab" data-code="R" aria-pressed="false">Gallops</button><button type="button" class="tab" data-code="G" aria-pressed="false">Dogs</button><button type="button" class="tab" data-code="H" aria-pressed="false">Harness</button></div>
+      <div class="list" id="board" style="max-height:520px"><p class="none">Waiting for races.</p></div>
+      <p class="record" id="board-record" hidden></p>
+    </section>
+    <details class="panel" data-panel="signals" open>
+      <summary><h2>Money and value</h2><span class="count" id="signals-count"></span></summary>
+      <button type="button" class="tab" id="conf-filter" aria-pressed="false">Two or more markets agree</button>
+      <div class="list" id="signals" style="max-height:420px"><p class="none">Nothing is moving yet.</p></div>
+      <p class="record" id="signals-record" hidden></p>
+    </details>
+  </div>
+  <div>
+    <section class="panel" id="detail" aria-label="Selected race"><h2>Pick a race</h2><p class="none">Each runner's prices show here.</p></section>
+    <div class="cols trio">
+      <details class="panel" data-panel="scores" open><summary><h2>How the picks have done</h2><span class="count" id="score-races"></span></summary><div id="scores"></div></details>
+      <details class="panel" data-panel="firm" open><summary><h2>Predicted to shorten</h2><span class="count" id="firm-count"></span></summary><div id="firm"></div></details>
+      <details class="panel" data-panel="follows" open><summary><h2>Paper bets, committed before the jump</h2><span class="count" id="follow-count"></span></summary><div id="follows"></div></details>
     </div>
-
-    <div class="col right">
-      <section id="detail" class="panel detail">
-        <div class="empty"><div class="big">▟</div>SELECT A RACE</div>
-      </section>
-    </div>
-  </main>
-
-  <footer>RACINGBOARD TERMINAL · money-in = tote pool share rising / price shortening · <a href="https://github.com/DanielTomaro13/RacingBoard" target="_blank" rel="noopener">SOURCE</a></footer>
-
-  <script src="config.js"></script>
-  <script src="app.js?v=5"></script>
+  </div>
+</div>
+<section class="bmm"><div><h2>Racing on MarketMover</h2><p>Every Australian and New Zealand race, with the bookmakers side by side. Same maker, nothing to install.</p><p class="note">18+. Gamble responsibly. <a href="https://www.gamblinghelponline.org.au" target="_blank" rel="noopener">Gambling Help Online</a> <a href="tel:1800858858">1800 858 858</a>.</p></div>
+<div class="row"><a class="btn" href="https://marketmover.net/app/?utm_source=sportsdata&amp;utm_medium=board_foot&amp;utm_campaign=crosspromo" target="_blank" rel="noopener">Open MarketMover</a><a class="btn line" href="https://marketmover.net/movers?utm_source=sportsdata&amp;utm_medium=board_foot&amp;utm_campaign=crosspromo" target="_blank" rel="noopener">Racing movers</a><a class="btn line" href="model.html">How this board works</a></div></section>
+</main>
+<!-- shell:foot --><footer class="wrap foot"><div>
+  <ul><li><a href="/#feeds">Tools</a></li><li><a href="/agents.html">Agents</a></li><li><a href="/board/">Racing board</a></li><li><a href="/sports/">Sports board</a></li><li><a href="/about.html">How it works</a></li><li><a href="/engines.html">Pricing engines</a></li></ul>
+  <ul><li><a href="/#get">Get it</a></li><li><a href="https://github.com/DanielTomaro13/sportsdata-mcp" target="_blank" rel="noopener">Server source</a></li><li><a href="https://github.com/DanielTomaro13/sportsdata-agents" target="_blank" rel="noopener">Agents source</a></li><li><a href="https://ko-fi.com/danieltomaro" target="_blank" rel="noopener">Support on Ko-fi</a></li><li><a href="mailto:danieltomaro@icloud.com">Contact</a></li><li><a href="https://danieltomaro.com" target="_blank" rel="noopener">Daniel Tomaro</a></li></ul>
+  <ul><li><a href="/search.html">Search</a></li><li><a href="/sitemap.html">Sitemap</a></li><li><a href="/terms.html">Terms</a></li><li><a href="/privacy.html">Privacy</a></li><li><a href="/accessibility.html">Accessibility</a></li><li><a href="https://marketmover.net/?utm_source=sportsdata&amp;utm_medium=footer_board&amp;utm_campaign=crosspromo" target="_blank" rel="noopener">MarketMover</a></li></ul>
+  <p class="games">Free games from the same maker<br><a href="https://afl23-0.com" target="_blank" rel="noopener">AFL 23-0</a> <a href="https://nrl24-0.com" target="_blank" rel="noopener">NRL 24-0</a> <a href="https://nba82-0.com" target="_blank" rel="noopener">NBA 82-0</a> <a href="https://nbl33-0.com" target="_blank" rel="noopener">NBL 33-0</a> <a href="https://mlb162-0.com" target="_blank" rel="noopener">MLB 162-0</a> <a href="https://footballinvincibles.com" target="_blank" rel="noopener">Invincibles</a> <a href="https://f1slam.com" target="_blank" rel="noopener">F1 Slam</a> <a href="https://grandtennisslam.com" target="_blank" rel="noopener">Tennis Slam</a></p>
+</div>
+<p class="legal">18+. Gamble responsibly. <a href="https://www.gamblinghelponline.org.au" target="_blank" rel="noopener">Gambling Help Online</a> <a href="tel:1800858858">1800 858 858</a>. Information only, not betting or financial advice. Free and open source under the MIT licence. © 2026 sportsdata.</p>
+</footer>
+<!-- Cloudflare Web Analytics. The token is a public site identifier, not a secret. It sets no
+     cookies and does not track across sites, which is why there is no cookie banner. -->
+<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "5740db870bb34d4b844d2a9d8cce3455"}'></script><!-- /shell:foot -->
+<script src="/assets/board.js"></script>
+<script src="config.js"></script>
+<script src="app.js"></script>
 </body>
 </html>
