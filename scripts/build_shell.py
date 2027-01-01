@@ -63,6 +63,7 @@ SITES = [
     ("https://grandtennisslam.com", "Grand Tennis Slam"),
     ("https://footballinvincibles.com", "Football Invincibles"),
     ("https://cricket-sweep.com", "Cricket Sweep"),
+    ("https://golf-slam.com", "Golf Slam"),
     ("/", "SportsData"),
     (mm("", "sites"), "MarketMover"),
     ("https://danieltomaro.com", "Daniel Tomaro"),
